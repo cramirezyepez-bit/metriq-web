@@ -377,6 +377,22 @@ section{padding-block:clamp(44px,5.5vw,76px)}
   .sc-cta{margin-top:24px}
   .sc-list li{display:flex}.sc-list button{height:100%;align-content:center}
 }
+/* v16 */
+.b-terra,.b-sand,.b-cream,.b-paper{background:var(--bg);color:var(--fg)}
+.b-terra{--bg:#E2673A;--bg-deep:#C9552B;--card:#F8EFE7;--card-in:#F0E2D6;--line:rgba(26,15,10,.22);--fg:#1A0F0A;--muted:#3B2216;--soft:#55331F;--terra:#1A0F0A;--terra-hi:#3A2216;--on-terra:#F4EFEA;--sand:#3B1A0A;--sand-btn:#1A0F0A;--clay:#3B2216;--stone:#3B2216;color-scheme:light}
+.b-sand{--bg:#F2A766;--bg-deep:#E3934F;--card:#FCF4EC;--card-in:#F6E7D8;--line:rgba(26,15,10,.2);--fg:#1A0F0A;--muted:#47291A;--soft:#5E3B24;--terra:#8E2F0E;--terra-hi:#A8401B;--on-terra:#FFF6EE;--sand:#7A2E0E;--sand-btn:#1A0F0A;--clay:#5E3B24;--stone:#5E3B24;color-scheme:light}
+.b-cream{--bg:#F4F0EA;--bg-deep:#EBE5DD;--card:#FFFFFF;--card-in:#F1ECE6;--line:#DFD6CC;--fg:#1B1918;--muted:#5C534D;--soft:#877D76;--terra:#E0612F;--terra-hi:#EA7346;--on-terra:#1A0F0A;--sand:#BF6A2C;--sand-btn:#F2A766;--clay:#A15A48;--stone:#776D60;color-scheme:light}
+.b-paper{--bg:#FFFFFF;--bg-deep:#F6F1EB;--card:#F6F0E9;--card-in:#EEE5DB;--line:#E6DCD1;--fg:#1B1918;--muted:#5C534D;--soft:#877D76;--terra:#E0612F;--terra-hi:#EA7346;--on-terra:#1A0F0A;--sand:#BF6A2C;--sand-btn:#F2A766;--clay:#A15A48;--stone:#776D60;color-scheme:light}
+.b-terra .card,.b-sand .card{--fg:#1B1918;--muted:#5C534D;--soft:#877D76;--terra:#D2562A;--terra-hi:#E0612F;--on-terra:#fff;--sand:#B35C1E;--line:#E7D6C7;--card-in:#F3E6DA;color:var(--fg);border-color:transparent;box-shadow:0 10px 28px rgba(60,25,10,.12)}
+.b-terra .p-hero h1 em,.b-terra.p-hero h1 em{color:#FFF1E6}
+.b-terra .btn-out,.b-sand .btn-out{border-color:#1A0F0A;color:#1A0F0A}
+.b-terra section,.b-terra,.b-sand{border-bottom-color:transparent}
+[data-page] .b-cream .acad-grid .num,[data-page="academy"] .acad-grid .num{background:#F2A766}
+.b-terra .reel-card .tool,.b-sand .reel-card .tool{background:rgba(255,248,242,.55);border-color:rgba(26,15,10,.18)}
+[data-page="academy"] .p-hero.b-sand::after{display:none}
+[data-page="academy"] .p-hero.b-sand h1 em{color:#8E2F0E}
+[data-page="academy"] .p-hero.b-sand .label{color:#7A2E0E!important}
+.b-terra .p-hero .label,.p-hero.b-terra .label{color:#FFF1E6}
 /* v15 */
 .block{display:flex;flex-direction:column}.block .items{margin-top:auto}.block .btn{align-self:flex-start}
 .member{margin-left:auto;margin-right:auto}
@@ -586,14 +602,14 @@ section{padding-block:clamp(44px,5.5vw,76px)}
 
 <!-- ================= NOSOTROS ================= -->
 <div class="page" data-page="nosotros" hidden>
-<section class="p-hero t-light">
+<section class="p-hero b-terra">
   <div class="wrap">
     <p class="label">Quiénes somos</p>
     <h1>Un laboratorio donde los datos se convierten en decisiones</h1>
     <p class="intro">METRIQ nace para ayudar a las Pymes a transformar cómo trabajan, con Business Intelligence, automatización, IA, apps y sistemas que se usan desde la primera semana.</p>
   </div>
 </section>
-<section>
+<section class="b-cream">
   <div class="wrap split">
     <h2>Nuestra propuesta</h2>
     <div class="prose">
@@ -618,7 +634,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     </article>
   </div>
 </section>
-<section class="cta">
+<section class="cta b-terra">
   <div class="wrap">
     <h2>¿Quieres trabajar conmigo?</h2>
     <p class="sub-cta">Agenda una llamada o escríbeme para ver cómo podemos ayudarte.</p>
@@ -637,7 +653,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     <div class="btns stack"><a class="btn btn-terra" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar llamada</a><a class="btn btn-out" href="#servicios">Ver servicios</a></div>
   </div>
 </section>
-<section>
+<section class="b-cream">
   <div class="wrap split">
     <h2>El problema que resolvemos</h2>
     <div class="prose">
@@ -646,7 +662,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     </div>
   </div>
 </section>
-<section>
+<section class="b-terra">
   <div class="wrap">
     <p class="label">Procesos</p>
     <h2>Ordenamos tus números y automatizamos lo repetitivo</h2>
@@ -660,7 +676,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     </div>
   </div>
 </section>
-<section id="servicios">
+<section class="b-paper" id="servicios">
   <div class="wrap">
     <p class="label">Servicios</p>
     <h2>Soluciones para Pymes</h2>
@@ -672,7 +688,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     </div>
   </div>
 </section>
-<section>
+<section class="t-dark">
   <div class="wrap">
     <p class="label">Proceso</p>
     <h2>Cómo trabajo contigo</h2>
@@ -684,7 +700,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     </div>
   </div>
 </section>
-<section>
+<section class="b-cream">
   <div class="wrap">
     <p class="label">Resultados</p>
     <h2>Casos de clientes</h2>
@@ -695,7 +711,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     </div>
   </div>
 </section>
-<section class="cta t-dark">
+<section class="cta b-terra">
   <div class="wrap">
     <h2>Conversemos sobre tu caso</h2>
     <p class="sub-cta">Cuéntame tu contexto y te propongo un primer paso concreto. También puedes escribirme directamente.</p>
@@ -706,7 +722,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
 
 <!-- ================= ACADEMY ================= -->
 <div class="page" data-page="academy" hidden>
-<section class="p-hero t-dark">
+<section class="p-hero b-sand">
   <div class="wrap">
     <p class="label" style="color:var(--sand)">/ Academy</p>
     <h1>Aprender, aplicar y <em>sostener la mejora</em></h1>
@@ -714,7 +730,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     <div class="btns stack"><a class="btn btn-sand" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Solicitar programa</a><a class="btn btn-out" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar llamada</a></div>
   </div>
 </section>
-<section>
+<section class="b-cream">
   <div class="wrap">
     <p class="label" style="color:var(--sand)">La formación</p>
     <h2>Qué encontrarás en Academy</h2>
@@ -726,7 +742,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     </div>
   </div>
 </section>
-<section>
+<section class="t-dark">
   <div class="wrap">
     <p class="label" style="color:var(--sand)">/ Academy</p>
     <h2>Por qué formarte con METRIQ</h2>
@@ -737,7 +753,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     </div>
   </div>
 </section>
-<section>
+<section class="b-paper">
   <div class="wrap split">
     <div>
       <p class="label" style="color:var(--sand)">/ Academy</p>
@@ -770,7 +786,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     <p class="intro">Prototipos que muestran cómo se resuelven problemas reales de una Pyme, con su caso de negocio y sus herramientas.</p>
   </div>
 </section>
-<section>
+<section class="b-cream">
   <div class="wrap">
     <p class="label">Demos</p>
     <h2>En el laboratorio</h2>
@@ -786,7 +802,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     </div>
   </div>
 </section>
-<section>
+<section class="t-dark">
   <div class="wrap">
     <p class="label">Videos</p>
     <h2>Mira cómo funciona en 40 segundos</h2>
@@ -800,7 +816,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     </div>
   </div>
 </section>
-<section>
+<section class="b-paper">
   <div class="wrap">
     <p class="label">Herramientas</p>
     <h2>Con qué construyo</h2>
@@ -831,7 +847,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     <p class="intro">Cómo trato los datos personales que compartes al escribirme, llamarme o reservar una reunión. Última actualización: 28 de noviembre de 2026.</p>
   </div>
 </section>
-<section>
+<section class="b-cream">
   <div class="wrap lg-doc">
     <div class="notice"><strong>Plantilla referencial.</strong> Este texto se preparó como base y debe ser revisado por un abogado antes de publicarse. Los campos entre corchetes están pendientes.</div>
 
@@ -907,7 +923,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     <p class="intro">Reglas de uso de este sitio y condiciones generales de los servicios de METRIQ. Última actualización: 28 de noviembre de 2026.</p>
   </div>
 </section>
-<section>
+<section class="b-cream">
   <div class="wrap lg-doc">
     <div class="notice"><strong>Plantilla referencial.</strong> Este texto se preparó como base y debe ser revisado por un abogado antes de publicarse. Los campos entre corchetes están pendientes.</div>
 
