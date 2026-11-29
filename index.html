@@ -295,6 +295,16 @@ footer{padding-block:72px 0}
 .sc-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:78px;height:78px;border-radius:50%;background:rgba(22,20,19,.78);display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
 .sc-big::before{content:"";border-left:22px solid #F4EFEA;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
 .sc-stage.paused .sc-big{opacity:1}
+.sc-nav{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:50%;z-index:5;width:52px;height:52px;margin-top:-26px;border-radius:50%;display:grid;place-items:center;background:rgba(22,20,19,.78);color:#F4EFEA;border:1.5px solid rgba(244,239,234,.35);box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .2s,background .2s,opacity .2s}
+.sc-nav svg{width:24px;height:24px}
+.sc-nav:hover{background:var(--terra);color:var(--on-terra);border-color:var(--terra)}
+.sc-nav:focus-visible{outline:2px solid #F4EFEA;outline-offset:3px}
+.sc-prev{left:12px}.sc-next{right:12px}
+.sc-nav[hidden]{display:none}
+.sc-next.nudge{animation:scNudge 1.6s ease-in-out infinite}
+@keyframes scNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion: reduce){.sc-next.nudge{animation:none}}
+.sc-next{background:var(--terra);color:var(--on-terra);border-color:var(--terra)}
 @media (max-width:900px){
   .sc{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "stage" "list" "cta"}
   .sc-stage{justify-self:center;margin-top:28px;max-width:440px}
@@ -390,11 +400,11 @@ footer{padding-block:72px 0}
       <button aria-pressed="true" aria-label="Laboratorio" class="big">
         <img src="img/lab.jpg" alt="Equipo de trabajo revisando resultados en una laptop">
         <span class="dash" aria-hidden="true">
-          <span class="dash-top"><b>Tablero comercial</b><small>Datos ficticios</small></span>
+          <span class="dash-top"><b>Tablero comercial</b><small>Demo</small></span>
           <span class="dash-kpis"><span><small>Ventas</small><b>S/ 128k</b></span><span><small>Margen</small><b>31%</b></span><span><small>Cobranza</small><b>87%</b></span></span>
           <span class="dash-bars"><i style="height:42%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:60%"></i><i style="height:74%"></i><i class="hl" style="height:88%"></i></span>
         </span>
-        <span class="tick"></span><span class="cap"><b>Laboratorio</b><span>Demos con datos ficticios</span></span>
+        <span class="tick"></span><span class="cap"><b>Laboratorio</b><span>Demos</span></span>
       </button>
     </div>
   </div>
@@ -411,6 +421,8 @@ footer{padding-block:72px 0}
       <div class="sc-prog" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
       <video id="scVid" muted playsinline preload="none" poster="video/v01-reporte-automatico.jpg" aria-label="Video: Reporte automático"></video>
       <span class="sc-big" aria-hidden="true"></span>
+      <button class="sc-nav sc-prev" id="scPrev" type="button" aria-label="Video anterior" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="sc-nav sc-next nudge" id="scNext" type="button" aria-label="Siguiente video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <span class="sc-tag" id="scTag">01 · Reporte automático</span>
       <button class="sc-sound" id="scSound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>Activar sonido</span></button>
     </div>
@@ -905,21 +917,33 @@ footer{padding-block:72px 0}
         cur=0,seen=false,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     function bars(f){tabs.forEach(function(b,k){b.querySelector('.bar i').style.width=(k===cur?f*100:0)+'%';});
       segs.forEach(function(s,k){s.style.width=(k<cur?100:k===cur?f*100:0)+'%';});}
-    function play(){var p=sv.play();if(p&&p.catch)p.catch(function(){st.classList.add('paused');});}
+    var prev=document.getElementById('scPrev'),next=document.getElementById('scNext'),wantSound=true;
+    function sndUI(){snd.setAttribute('aria-pressed',sv.muted?'false':'true');snd.querySelector('span').textContent=sv.muted?'Activar sonido':'Silenciar';}
+    // Intenta reproducir con sonido; si el navegador lo bloquea, sigue en silencio y activa el sonido al primer toque.
+    function play(){sv.muted=!wantSound;var p=sv.play();
+      if(p&&p.catch)p.catch(function(){if(!sv.muted){sv.muted=true;sndUI();var q=sv.play();if(q&&q.catch)q.catch(function(){st.classList.add('paused');});}else st.classList.add('paused');});
+      sndUI();}
+    var lastUnlock=0;
+    function unlock(e){if(e.target&&e.target.closest&&e.target.closest('#scSound'))return;
+      if(wantSound&&sv.muted&&sv.getAttribute('src')&&!sv.paused){sv.muted=false;lastUnlock=Date.now();sndUI();
+        setTimeout(function(){if(sv.paused){sv.muted=true;sndUI();var q=sv.play();if(q&&q.catch)q.catch(function(){});}},200);}}
+    ['touchend','keydown','click'].forEach(function(ev){document.addEventListener(ev,unlock,{capture:true,passive:true});});
     function go(i,auto){cur=(i+tabs.length)%tabs.length;var b=tabs[cur];
       tabs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
       sv.poster='video/'+b.dataset.v+'.jpg';sv.src='video/'+b.dataset.v+'.mp4';sv.setAttribute('aria-label','Video: '+b.dataset.t);
       tag.textContent=b.querySelector('.n').textContent+' · '+b.dataset.t;bars(0);
+      prev.hidden=cur===0;next.hidden=cur===tabs.length-1;
       if(list.scrollWidth>list.clientWidth+4){list.scrollTo({left:b.parentNode.offsetLeft-list.offsetLeft,behavior:'smooth'});}
       if(auto!==false)play();}
     tabs.forEach(function(b,k){b.addEventListener('click',function(){go(k);});});
     sv.addEventListener('timeupdate',function(){if(sv.duration)bars(sv.currentTime/sv.duration);});
     sv.addEventListener('ended',function(){go(cur+1);});
+    prev.addEventListener('click',function(e){e.stopPropagation();go(cur-1);});
+    next.addEventListener('click',function(e){e.stopPropagation();next.classList.remove('nudge');go(cur+1);});
     sv.addEventListener('play',function(){st.classList.remove('paused');});
     sv.addEventListener('pause',function(){st.classList.add('paused');});
-    sv.addEventListener('click',function(){if(!sv.getAttribute('src'))go(cur);else if(sv.paused)play();else sv.pause();});
-    snd.addEventListener('click',function(){sv.muted=!sv.muted;snd.setAttribute('aria-pressed',sv.muted?'false':'true');
-      snd.querySelector('span').textContent=sv.muted?'Activar sonido':'Silenciar';if(!sv.getAttribute('src'))go(cur);else if(sv.paused)play();});
+    sv.addEventListener('click',function(){if(Date.now()-lastUnlock<800)return;if(!sv.getAttribute('src'))go(cur);else if(sv.paused)play();else sv.pause();});
+    snd.addEventListener('click',function(e){e.stopPropagation();wantSound=sv.muted;sv.muted=!wantSound;sndUI();if(!sv.getAttribute('src'))go(cur);else if(sv.paused)play();});
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(es){es.forEach(function(en){
         if(en.isIntersecting){if(!seen){seen=true;if(!reduce)go(cur);}else if(sv.getAttribute('src')&&!reduce)play();}
