@@ -377,10 +377,26 @@ section{padding-block:clamp(44px,5.5vw,76px)}
   .sc-cta{margin-top:24px}
   .sc-list li{display:flex}.sc-list button{height:100%;align-content:center}
 }
-[data-page="academy"] .p-hero{background:radial-gradient(110% 90% at 88% 8%,rgba(242,167,102,.30),transparent 55%),radial-gradient(80% 70% at 0% 100%,rgba(226,106,61,.22),transparent 60%),var(--bg)}
-[data-page="academy"] .cta.t-dark{background:radial-gradient(90% 120% at 50% 0%,rgba(242,167,102,.24),transparent 60%),var(--bg)}
+/* v15 */
+.block{display:flex;flex-direction:column}.block .items{margin-top:auto}.block .btn{align-self:flex-start}
+.member{margin-left:auto;margin-right:auto}
+[data-page="academy"] .p-hero{position:relative;border-bottom:0}
+[data-page="academy"] .p-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--terra),var(--sand))}
+[data-page="academy"] .p-hero h1 em{color:var(--sand)}
+[data-page="academy"] .acad-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+[data-page="academy"] .acad-grid .card{padding:18px 18px 22px;gap:10px}
+[data-page="academy"] .acad-grid .card h3{font-size:1.25rem}
+[data-page="academy"] .acad-grid .card p{font-size:.95rem}
+[data-page="academy"] .acad-grid .pic{order:-1;margin:0 0 6px;aspect-ratio:16/10}
+[data-page="academy"] .acad-grid .num{display:inline-block;align-self:flex-start;background:var(--sand);color:#1A0F0A;border-radius:999px;padding:2px 10px;font-size:.78rem}
+@media (max-width:1100px){[data-page="academy"] .acad-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){[data-page="academy"] .acad-grid{grid-template-columns:1fr}}
+[data-page="academy"] .cta.t-dark{background:var(--sand);color:#1A0F0A;border-bottom:0}
+[data-page="academy"] .cta.t-dark h2{color:#1A0F0A}
+[data-page="academy"] .cta.t-dark .sub-cta{color:rgba(26,15,10,.78)}
+[data-page="academy"] .cta.t-dark .btn-sand{background:#1A0F0A;color:#F4EFEA}
 [data-page="academy"] .card .pic img{filter:saturate(1.08)}
-[data-page="academy"] .card.sand{border-top:4px solid var(--sand)}
+[data-page="academy"] .card.sand{border-top:3px solid var(--sand)}
 .btn-sand:hover{filter:brightness(1.06)}
 /* Movil: textos mas grandes */
 @media (max-width:560px){.tool{font-size:.8rem}body{font-size:18px}.intro{font-size:1.2rem}.prose{font-size:1.12rem}.label{font-size:.9rem;letter-spacing:.16em}.block .sub,.card .sub{font-size:.88rem;letter-spacing:.14em}.reel .cap span,.status,.meta,.creds span{font-size:.82rem}.item span,.person p,.step p{font-size:1.05rem}.card.sm h3{font-size:1.3rem}.contact-line{font-size:.95rem}.btn{font-size:1.05rem}}
@@ -693,7 +709,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
 <section class="p-hero t-dark">
   <div class="wrap">
     <p class="label" style="color:var(--sand)">/ Academy</p>
-    <h1>Aprender, aplicar y sostener la mejora</h1>
+    <h1>Aprender, aplicar y <em>sostener la mejora</em></h1>
     <p class="intro">Formación práctica en Business Intelligence, automatización, IA y mejora de procesos para equipos de Pymes, pensada para usarse el lunes.</p>
     <div class="btns stack"><a class="btn btn-sand" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Solicitar programa</a><a class="btn btn-out" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar llamada</a></div>
   </div>
@@ -702,7 +718,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
   <div class="wrap">
     <p class="label" style="color:var(--sand)">La formación</p>
     <h2>Qué encontrarás en Academy</h2>
-    <div class="cards">
+    <div class="cards acad-grid">
       <article class="card sand"><span class="num">01</span><h3>In-company</h3><p class="sub">Programas a medida</p><p>Programas diseñados para los procesos y el nivel de tu equipo, en tu empresa o en remoto.</p><div class="pic"><img src="img/ac-incompany.jpg" alt="Sala de reuniones de oficina" loading="lazy"></div></article>
       <article class="card sand"><span class="num">02</span><h3>BI &amp; Analytics</h3><p class="sub"><svg class="ti" aria-hidden="true"><use href="#lg-pbi"/></svg>Power BI y <svg class="ti" aria-hidden="true"><use href="#lg-xl"/></svg>Excel para el negocio</p><p>Tableros de ventas, compras y cobranza que tu equipo construye y actualiza por su cuenta.</p><div class="pic"><img src="img/ac-bi.jpg" alt="Participantes tomando notas en una capacitación" loading="lazy"></div></article>
       <article class="card sand"><span class="num">03</span><h3>IA y automatización</h3><p class="sub">Herramientas para el día a día</p><p>Cómo usar IA generativa y automatizaciones para cotizar, responder y reportar en menos tiempo.</p><div class="pic"><img src="img/ac-auto.jpg" alt="Presentación frente a un equipo de trabajo" loading="lazy"></div></article>
