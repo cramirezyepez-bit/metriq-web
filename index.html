@@ -265,6 +265,33 @@ footer{padding-block:72px 0}
 @media (max-width:640px){.dash{display:none}}
 .card .pic{border-radius:var(--r-sm);overflow:hidden;margin-top:8px;aspect-ratio:16/9;border:1px solid var(--line)}
 .card .pic img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.18) saturate(.92)}
+/* Videos */
+.reel .hero-vid{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:84%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid rgba(244,239,234,.14);box-shadow:0 18px 40px rgba(0,0,0,.35);background:#1E1C1B;opacity:0;transition:opacity .3s;z-index:2;pointer-events:none}
+.reel button[aria-pressed="true"] .hero-vid{opacity:1;transition-delay:.25s}
+@media (max-width:640px){.reel button[aria-pressed="true"]{flex-grow:9}.reel .hero-vid{width:86%;top:5%}}
+.vid-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:4px;font-family:var(--f-mono);font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+.vid-btn .pl{width:32px;height:32px;flex:none;border-radius:50%;background:var(--terra);display:grid;place-items:center;transition:transform .2s}
+.vid-btn .pl::before{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.vid-btn:hover .pl{transform:scale(1.08)}
+.vid-btn:focus-visible{outline:2px solid var(--terra);outline-offset:4px;border-radius:8px}
+.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:40px}
+@media (max-width:1020px){.reels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,40%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}}
+@media (max-width:560px){.reels{grid-auto-columns:74%}}
+.reel-card{display:grid;gap:10px;align-content:start;scroll-snap-align:start}
+.reel-card>button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;aspect-ratio:4/5;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);background:#1E1C1B}
+.reel-card img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:rgba(22,20,19,.8);display:grid;place-items:center;transition:transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.play::before{content:"";border-left:17px solid #F4EFEA;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.reel-card>button:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.reel-card>button:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.reel-card h3{font-size:1.1rem;font-weight:700;line-height:1.3}
+.reel-card .meta{margin-top:0}
+.reel-card .meta a{color:var(--terra)}
+.vmodal{border:0;padding:0;background:transparent;width:min(92vw,calc(84vh*.8));max-width:none;max-height:none;overflow:visible}
+.vmodal::backdrop{background:rgba(12,10,9,.84)}
+.vmodal video{display:block;width:100%;aspect-ratio:4/5;border-radius:var(--r-sm);background:#000}
+.vmodal .x{position:absolute;top:-52px;right:0;width:42px;height:42px;border-radius:50%;border:1px solid rgba(244,239,234,.45);background:rgba(22,20,19,.6);color:#F4EFEA;font-size:1.5rem;line-height:1;cursor:pointer}
+.vmodal .x:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 /* Movil: textos mas grandes */
 @media (max-width:560px){body{font-size:18px}.intro{font-size:1.2rem}.prose{font-size:1.12rem}.label{font-size:.9rem;letter-spacing:.16em}.block .sub,.card .sub{font-size:.88rem;letter-spacing:.14em}.reel .cap span,.status,.meta,.creds span{font-size:.82rem}.item span,.person p,.step p{font-size:1.05rem}.card.sm h3{font-size:1.3rem}.contact-line{font-size:.95rem}.btn{font-size:1.05rem}}
 </style>
@@ -326,11 +353,7 @@ footer{padding-block:72px 0}
       <button aria-pressed="false" aria-label="Academy"><img src="img/academy.jpg" alt="Sala de capacitación con participantes"><span class="tick"></span><span class="cap"><b>Academy</b><span>Formación para tu equipo</span></span></button>
       <button aria-pressed="true" aria-label="Laboratorio" class="big">
         <img src="img/lab.jpg" alt="Equipo de trabajo revisando resultados en una laptop">
-        <span class="dash" aria-hidden="true">
-          <span class="dash-top"><b>Tablero comercial</b><small>Datos ficticios</small></span>
-          <span class="dash-kpis"><span><small>Ventas</small><b>S/ 128k</b></span><span><small>Margen</small><b>31%</b></span><span><small>Cobranza</small><b>87%</b></span></span>
-          <span class="dash-bars"><i style="height:42%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:60%"></i><i style="height:74%"></i><i class="hl" style="height:88%"></i></span>
-        </span>
+        <video class="hero-vid" data-src="video/v01-loop.mp4" poster="video/v01-loop.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
         <span class="tick"></span><span class="cap"><b>Laboratorio</b><span>Demos con datos ficticios</span></span>
       </button>
     </div>
@@ -490,12 +513,12 @@ footer{padding-block:72px 0}
     <p class="label">Procesos</p>
     <h2>Ordenamos tus números y automatizamos lo repetitivo</h2>
     <div class="cards three">
-      <article class="card sm"><h3>Ventas y facturación</h3><p>Cotizaciones, pedidos y comprobantes en un solo flujo, con ventas y margen visibles cada mañana.</p></article>
-      <article class="card sm"><h3>Compras y proveedores</h3><p>Registro de compras ordenado, precios comparables y pagos a proveedores bajo control.</p></article>
-      <article class="card sm"><h3>Gastos y caja</h3><p>Cuánto entra, cuánto sale y cuánta caja te queda para la semana, sin esperar al cierre del mes.</p></article>
-      <article class="card sm"><h3>Cobranzas</h3><p>Clientes que te deben, alertas de vencimiento y recordatorios por WhatsApp que salen solos.</p></article>
+      <article class="card sm"><h3>Ventas y facturación</h3><p>Cotizaciones, pedidos y comprobantes en un solo flujo, con ventas y margen visibles cada mañana.</p><button class="vid-btn" type="button" data-video="v01-reporte-automatico" data-title="Reporte que se arma solo"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
+      <article class="card sm"><h3>Compras y proveedores</h3><p>Registro de compras ordenado, precios comparables y pagos a proveedores bajo control.</p><button class="vid-btn" type="button" data-video="v02-compras-aprobaciones" data-title="Compras con aprobaciones"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
+      <article class="card sm"><h3>Gastos y caja</h3><p>Cuánto entra, cuánto sale y cuánta caja te queda para la semana, sin esperar al cierre del mes.</p><button class="vid-btn" type="button" data-video="v03-control-gastos" data-title="Gastos y comprobantes con IA"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
+      <article class="card sm"><h3>Cobranzas</h3><p>Clientes que te deben, alertas de vencimiento y recordatorios por WhatsApp que salen solos.</p><button class="vid-btn" type="button" data-video="v01-reporte-automatico" data-title="Reporte con alertas de cobranza"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
       <article class="card sm"><h3>Inventario</h3><p>Stock al día, alertas de quiebre y productos que no rotan, para comprar mejor.</p></article>
-      <article class="card sm"><h3>SUNAT y contabilidad</h3><p>Facturas electrónicas cruzadas con tus registros, todo ordenado para tu contador y menos errores en el IGV.</p></article>
+      <article class="card sm"><h3>SUNAT y contabilidad</h3><p>Facturas electrónicas cruzadas con tus registros, todo ordenado para tu contador y menos errores en el IGV.</p><button class="vid-btn" type="button" data-video="v05-cierre-sunat" data-title="Cierre de mes y SUNAT"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
     </div>
   </div>
 </section>
@@ -614,9 +637,23 @@ footer{padding-block:72px 0}
     <p class="label">Demos</p>
     <h2>En el laboratorio</h2>
     <div class="cards three">
-      <article class="card"><span class="num" style="color:var(--terra)">01</span><h3>Tablero comercial</h3><p>Ventas, margen, clientes y productos en una vista, actualizados cada mañana sin trabajo manual.</p><div class="meta"><span>Power BI</span><span class="status">En construcción</span></div></article>
+      <article class="card" id="demo-01"><span class="num" style="color:var(--terra)">01</span><h3>Tablero comercial</h3><p>Ventas, margen, clientes y productos en una vista, actualizados cada mañana sin trabajo manual.</p><div class="meta"><span>Power BI</span><span class="status">En construcción</span></div></article>
       <article class="card"><span class="num" style="color:var(--terra)">02</span><h3>Cobranza automatizada</h3><p>Detecta facturas por vencer, envía recordatorios por correo o WhatsApp y resume la cartera cada semana.</p><div class="meta"><span>n8n + IA</span><span class="status soon">Próximamente</span></div></article>
       <article class="card"><span class="num" style="color:var(--terra)">03</span><h3>App de pedidos e inventario</h3><p>Registra pedidos, descuenta stock y avisa cuando hay que reponer, desde el celular.</p><div class="meta"><span>App web</span><span class="status soon">Próximamente</span></div></article>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <p class="label">Videos</p>
+    <h2>Mira cómo funciona en 40 segundos</h2>
+    <p class="intro">Cada video muestra un problema común de una Pyme y cómo se resuelve. Todos usan datos ficticios.</p>
+    <div class="reels">
+      <article class="reel-card"><button type="button" data-video="v01-reporte-automatico" data-title="Reporte que se arma solo" aria-label="Reproducir video: Reporte que se arma solo"><img src="video/v01-reporte-automatico.jpg" alt="" width="540" height="675" loading="lazy"><span class="play" aria-hidden="true"></span></button><h3>Reporte que se arma solo</h3><div class="meta"><span>Power BI · n8n</span><a href="#laboratorio" data-goto="demo-01">MVP 01 · Ver demo</a></div></article>
+      <article class="reel-card"><button type="button" data-video="v02-compras-aprobaciones" data-title="Compras con aprobaciones" aria-label="Reproducir video: Compras con aprobaciones"><img src="video/v02-compras-aprobaciones.jpg" alt="" width="540" height="675" loading="lazy"><span class="play" aria-hidden="true"></span></button><h3>Compras con aprobaciones</h3><div class="meta"><span>Power Apps</span><span>Demo en video</span></div></article>
+      <article class="reel-card"><button type="button" data-video="v03-control-gastos" data-title="Gastos y comprobantes con IA" aria-label="Reproducir video: Gastos y comprobantes con IA"><img src="video/v03-control-gastos.jpg" alt="" width="540" height="675" loading="lazy"><span class="play" aria-hidden="true"></span></button><h3>Gastos y comprobantes con IA</h3><div class="meta"><span>IA · Excel</span><span>MVP 03 · Gastos y caja</span></div></article>
+      <article class="reel-card"><button type="button" data-video="v04-mantenimiento" data-title="Mantenimiento de equipos" aria-label="Reproducir video: Mantenimiento de equipos"><img src="video/v04-mantenimiento.jpg" alt="" width="540" height="675" loading="lazy"><span class="play" aria-hidden="true"></span></button><h3>Mantenimiento de equipos</h3><div class="meta"><span>App a medida</span><span>Demo en video</span></div></article>
+      <article class="reel-card"><button type="button" data-video="v05-cierre-sunat" data-title="Cierre de mes y SUNAT" aria-label="Reproducir video: Cierre de mes y SUNAT"><img src="video/v05-cierre-sunat.jpg" alt="" width="540" height="675" loading="lazy"><span class="play" aria-hidden="true"></span></button><h3>Cierre de mes y SUNAT</h3><div class="meta"><span>Power Query · n8n · IA</span><span>MVP 04 · Conciliación</span></div></article>
     </div>
   </div>
 </section>
@@ -779,6 +816,30 @@ footer{padding-block:72px 0}
 </section>
 </div>
 </main>
+<dialog class="vmodal" id="vmodal" aria-label="Video"><button class="x" type="button" aria-label="Cerrar video">×</button><video controls playsinline preload="none"></video></dialog>
+<script>
+(function(){
+  var dlg=document.getElementById('vmodal'),v=dlg.querySelector('video');
+  function stop(){v.pause();v.removeAttribute('src');v.load();}
+  function open(id,title){v.poster='video/'+id+'.jpg';v.src='video/'+id+'.mp4';dlg.setAttribute('aria-label',title||'Video');
+    if(dlg.showModal){dlg.showModal();}else{dlg.setAttribute('open','');}
+    var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  function close(){if(dlg.open){if(dlg.close)dlg.close();else{dlg.removeAttribute('open');stop();}}}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-video]');if(b){e.preventDefault();open(b.dataset.video,b.dataset.title);return;}
+    var g=e.target.closest('[data-goto]');if(g){e.preventDefault();var t=document.getElementById(g.dataset.goto);if(t)t.scrollIntoView({behavior:'smooth',block:'center'});}
+  });
+  dlg.querySelector('.x').addEventListener('click',close);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)close();});
+  dlg.addEventListener('close',stop);
+  var hv=document.querySelector('.hero-vid');
+  if(hv&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting){if(!hv.getAttribute('src'))hv.src=hv.dataset.src;var p=hv.play();if(p&&p.catch)p.catch(function(){});}else{hv.pause();}
+    });},{threshold:.2}).observe(hv);
+  }
+})();
+</script>
 
 <footer class="t-dark" style="background:var(--bg-deep)">
   <div class="wrap">
