@@ -24,7 +24,7 @@
   --bg:#1E1D1C; --bg-deep:#161514; --card:#272524; --card-in:#1C1B1A; --line:#3A3634;
   --fg:#F4EFEA; --muted:#B5ABA3; --soft:#8D847D;
   --terra:#E26A3D; --terra-hi:#EE7D52; --on-terra:#1A0F0A;
-  --sand:#D8B48E; --sand-btn:#D8B48E; --clay:#C98B7A; --stone:#A9A08F;
+  --sand:#F2A766; --sand-btn:#F2A766; --clay:#C98B7A; --stone:#A9A08F;
   color-scheme:dark;
 }
 :root{
@@ -35,11 +35,11 @@
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
   --bg:#F4F0EA; --bg-deep:#EBE5DD; --card:#FBF9F6; --card-in:#F1ECE6; --line:#DFD6CC;
   --fg:#1B1918; --muted:#5C534D; --soft:#877D76; --terra:#E0612F; --terra-hi:#EA7346;
-  --sand:#99683E; --clay:#A15A48; --stone:#776D60; color-scheme:light}}
+  --sand:#BF6A2C; --clay:#A15A48; --stone:#776D60; color-scheme:light}}
 :root[data-theme="light"],.t-light{
   --bg:#F4F0EA; --bg-deep:#EBE5DD; --card:#FBF9F6; --card-in:#F1ECE6; --line:#DFD6CC;
   --fg:#1B1918; --muted:#5C534D; --soft:#877D76; --terra:#E0612F; --terra-hi:#EA7346;
-  --sand:#99683E; --clay:#A15A48; --stone:#776D60; color-scheme:light}
+  --sand:#BF6A2C; --clay:#A15A48; --stone:#776D60; color-scheme:light}
 .t-dark,.t-light{background:var(--bg);color:var(--fg)}
 
 *{box-sizing:border-box}
@@ -352,6 +352,36 @@ footer{padding-block:72px 0}
 .faq .tools{margin:-14px 30px 26px}
 .card.flash{animation:cardFlash 2.2s ease-out}
 @keyframes cardFlash{0%,40%{box-shadow:0 0 0 3px var(--terra)}100%{box-shadow:0 0 0 0 transparent}}
+/* v14 ajustes de espacio y alineacion */
+section{padding-block:clamp(44px,5.5vw,76px)}
+.p-hero{padding-block:clamp(48px,6.5vw,88px)}
+.cards{margin-top:32px}
+.card{display:flex;flex-direction:column}
+.card>.vid-btn{margin-top:auto;padding-top:6px}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lab-card>.meta{margin-top:auto;align-content:flex-start}
+.lab-card>.vid-btn{margin-top:0}
+.vid-btn.off{cursor:default;color:var(--soft)}.vid-btn.off .pl{background:var(--line)}.vid-btn.off .pl::before{border-left-color:var(--soft)}
+.person{margin-left:auto;margin-right:auto}
+.reel-card{display:flex;flex-direction:column}
+.reel-card h3{min-height:2.6em}
+.reel-card .meta{flex:1}
+.reel-card .meta .go{margin-top:auto}
+.reel-card .tool{font-size:.68rem;padding:4px 9px 4px 6px;gap:6px}.reel-card .tool svg{width:15px;height:15px}
+.dash{overflow:hidden}.dash-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.dash-kpis>span{min-width:0;overflow:hidden;padding:8px}.dash small{letter-spacing:.06em}.dash-kpis b{font-size:clamp(.66rem,.85vw,.9rem)}.dash-kpis small{font-size:.56rem}
+@media (min-width:901px){
+  .sc{grid-template-columns:minmax(0,1fr) min(440px,38vw);grid-template-areas:"head head" "list stage" "cta .";column-gap:clamp(32px,5vw,64px);align-items:stretch}
+  .sc-head{margin-bottom:28px}.sc-head h2{max-width:none}
+  .sc-list{margin-top:0;grid-auto-rows:1fr;min-height:calc(min(440px,38vw)*1.25)}
+  .sc-stage{max-width:none;width:100%;justify-self:stretch;align-self:stretch;aspect-ratio:auto}
+  .sc-cta{margin-top:24px}
+  .sc-list li{display:flex}.sc-list button{height:100%;align-content:center}
+}
+[data-page="academy"] .p-hero{background:radial-gradient(110% 90% at 88% 8%,rgba(242,167,102,.30),transparent 55%),radial-gradient(80% 70% at 0% 100%,rgba(226,106,61,.22),transparent 60%),var(--bg)}
+[data-page="academy"] .cta.t-dark{background:radial-gradient(90% 120% at 50% 0%,rgba(242,167,102,.24),transparent 60%),var(--bg)}
+[data-page="academy"] .card .pic img{filter:saturate(1.08)}
+[data-page="academy"] .card.sand{border-top:4px solid var(--sand)}
+.btn-sand:hover{filter:brightness(1.06)}
 /* Movil: textos mas grandes */
 @media (max-width:560px){.tool{font-size:.8rem}body{font-size:18px}.intro{font-size:1.2rem}.prose{font-size:1.12rem}.label{font-size:.9rem;letter-spacing:.16em}.block .sub,.card .sub{font-size:.88rem;letter-spacing:.14em}.reel .cap span,.status,.meta,.creds span{font-size:.82rem}.item span,.person p,.step p{font-size:1.05rem}.card.sm h3{font-size:1.3rem}.contact-line{font-size:.95rem}.btn{font-size:1.05rem}}
 </style>
@@ -609,7 +639,7 @@ footer{padding-block:72px 0}
       <article class="card sm"><h3>Compras y proveedores</h3><p>Registro de compras ordenado, precios comparables y pagos a proveedores bajo control.</p><button class="vid-btn" type="button" data-video="v02-compras-aprobaciones" data-title="Compras con aprobaciones"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
       <article class="card sm"><h3>Gastos y caja</h3><p>Cuánto entra, cuánto sale y cuánta caja te queda para la semana, sin esperar al cierre del mes.</p><button class="vid-btn" type="button" data-video="v03-control-gastos" data-title="Gastos y comprobantes con IA"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
       <article class="card sm"><h3>Cobranzas</h3><p>Clientes que te deben, alertas de vencimiento y recordatorios por WhatsApp que salen solos.</p><button class="vid-btn" type="button" data-video="v01-reporte-automatico" data-title="Reporte con alertas de cobranza"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
-      <article class="card sm"><h3>Inventario</h3><p>Stock al día, alertas de quiebre y productos que no rotan, para comprar mejor.</p></article>
+      <article class="card sm"><h3>Inventario</h3><p>Stock al día, alertas de quiebre y productos que no rotan, para comprar mejor.</p><span class="vid-btn off"><span class="pl" aria-hidden="true"></span>Video próximamente</span></article>
       <article class="card sm"><h3>SUNAT y contabilidad</h3><p>Facturas electrónicas cruzadas con tus registros, todo ordenado para tu contador y menos errores en el IGV.</p><button class="vid-btn" type="button" data-video="v05-cierre-sunat" data-title="Cierre de mes y SUNAT"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
     </div>
   </div>
@@ -729,14 +759,14 @@ footer{padding-block:72px 0}
     <p class="label">Demos</p>
     <h2>En el laboratorio</h2>
     <div class="cards three">
-      <article class="card" id="demo-01"><span class="num" style="color:var(--terra)">01</span><h3>Reporte comercial automático</h3><p>Ventas, margen, clientes y productos en un tablero que se actualiza solo y llega cada lunes por correo y WhatsApp.</p><button class="vid-btn" type="button" data-video="v01-reporte-automatico" data-title="Reporte que se arma solo"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pbi"/></svg>Power BI</span><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span><span class="status">Prototipo</span></div></article>
-      <article class="card" id="demo-02"><span class="num" style="color:var(--terra)">02</span><h3>Cobranza por WhatsApp</h3><p>Detecta facturas por vencer, envía recordatorios y clasifica las respuestas de tus clientes para que sepas a quién llamar.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-wa"/></svg>WhatsApp</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span></span><span class="status">Prototipo</span></div></article>
-      <article class="card" id="demo-03"><span class="num" style="color:var(--terra)">03</span><h3>Gastos y caja chica con IA</h3><p>Tomas foto al comprobante, la IA lo lee, se valida con SUNAT y la rendición de caja se arma sola.</p><button class="vid-btn" type="button" data-video="v03-control-gastos" data-title="Gastos y comprobantes con IA"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span><span class="tool"><svg aria-hidden="true"><use href="#lg-wa"/></svg>WhatsApp</span><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span></span><span class="status">Prototipo</span></div></article>
-      <article class="card" id="demo-04"><span class="num" style="color:var(--terra)">04</span><h3>Cierre de mes y conciliación SUNAT</h3><p>Cruza tus compras con el SIRE y el banco con tu libro, y te muestra solo las diferencias que debes revisar.</p><button class="vid-btn" type="button" data-video="v05-cierre-sunat" data-title="Cierre de mes y SUNAT"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span><span class="status">Prototipo</span></div></article>
-      <article class="card" id="demo-05"><span class="num" style="color:var(--terra)">05</span><h3>Flujo de caja a 13 semanas</h3><p>Proyecta cobros y pagos semana a semana en tres escenarios para anticipar meses ajustados.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span><span class="status">Prototipo</span></div></article>
-      <article class="card" id="demo-06"><span class="num" style="color:var(--terra)">06</span><h3>Compras con aprobaciones</h3><p>Pedidos de compra que se aprueban desde el celular, con trazabilidad y sin correos perdidos.</p><button class="vid-btn" type="button" data-video="v02-compras-aprobaciones" data-title="Compras con aprobaciones"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pa"/></svg>Power Apps</span><span class="tool"><svg aria-hidden="true"><use href="#lg-pau"/></svg>Power Automate</span></span><span class="status soon">Próximamente</span></div></article>
-      <article class="card" id="demo-07"><span class="num" style="color:var(--terra)">07</span><h3>Mantenimiento de equipos</h3><p>Registro por QR, alertas antes de que algo falle y el historial de cada equipo a la mano.</p><button class="vid-btn" type="button" data-video="v04-mantenimiento" data-title="Mantenimiento de equipos"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pa"/></svg>Power Apps</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span><span class="status soon">Próximamente</span></div></article>
-      <article class="card" id="demo-08"><span class="num" style="color:var(--terra)">08</span><h3>App de pedidos e inventario</h3><p>Registra pedidos, descuenta stock y avisa cuando hay que reponer, desde el celular.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pa"/></svg>Power Apps</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span><span class="status soon">Próximamente</span></div></article>
+      <article class="card lab-card" id="demo-01"><div class="card-top"><span class="num" style="color:var(--terra)">01</span><span class="status">Prototipo</span></div><h3>Reporte comercial automático</h3><p>Ventas, margen, clientes y productos en un tablero que se actualiza solo y llega cada lunes por correo y WhatsApp.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pbi"/></svg>Power BI</span><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span></div><button class="vid-btn" type="button" data-video="v01-reporte-automatico" data-title="Reporte que se arma solo"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
+      <article class="card lab-card" id="demo-02"><div class="card-top"><span class="num" style="color:var(--terra)">02</span><span class="status">Prototipo</span></div><h3>Cobranza por WhatsApp</h3><p>Detecta facturas por vencer, envía recordatorios y clasifica las respuestas de tus clientes para que sepas a quién llamar.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-wa"/></svg>WhatsApp</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span></span></div><span class="vid-btn off"><span class="pl" aria-hidden="true"></span>Video próximamente</span></article>
+      <article class="card lab-card" id="demo-03"><div class="card-top"><span class="num" style="color:var(--terra)">03</span><span class="status">Prototipo</span></div><h3>Gastos y caja chica con IA</h3><p>Tomas foto al comprobante, la IA lo lee, se valida con SUNAT y la rendición de caja se arma sola.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span><span class="tool"><svg aria-hidden="true"><use href="#lg-wa"/></svg>WhatsApp</span><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span></span></div><button class="vid-btn" type="button" data-video="v03-control-gastos" data-title="Gastos y comprobantes con IA"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
+      <article class="card lab-card" id="demo-04"><div class="card-top"><span class="num" style="color:var(--terra)">04</span><span class="status">Prototipo</span></div><h3>Cierre de mes y conciliación SUNAT</h3><p>Cruza tus compras con el SIRE y el banco con tu libro, y te muestra solo las diferencias que debes revisar.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span></div><button class="vid-btn" type="button" data-video="v05-cierre-sunat" data-title="Cierre de mes y SUNAT"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
+      <article class="card lab-card" id="demo-05"><div class="card-top"><span class="num" style="color:var(--terra)">05</span><span class="status">Prototipo</span></div><h3>Flujo de caja a 13 semanas</h3><p>Proyecta cobros y pagos semana a semana en tres escenarios para anticipar meses ajustados.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span></div><span class="vid-btn off"><span class="pl" aria-hidden="true"></span>Video próximamente</span></article>
+      <article class="card lab-card" id="demo-06"><div class="card-top"><span class="num" style="color:var(--terra)">06</span><span class="status soon">Próximamente</span></div><h3>Compras con aprobaciones</h3><p>Pedidos de compra que se aprueban desde el celular, con trazabilidad y sin correos perdidos.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pa"/></svg>Power Apps</span><span class="tool"><svg aria-hidden="true"><use href="#lg-pau"/></svg>Power Automate</span></span></div><button class="vid-btn" type="button" data-video="v02-compras-aprobaciones" data-title="Compras con aprobaciones"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
+      <article class="card lab-card" id="demo-07"><div class="card-top"><span class="num" style="color:var(--terra)">07</span><span class="status soon">Próximamente</span></div><h3>Mantenimiento de equipos</h3><p>Registro por QR, alertas antes de que algo falle y el historial de cada equipo a la mano.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pa"/></svg>Power Apps</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span></div><button class="vid-btn" type="button" data-video="v04-mantenimiento" data-title="Mantenimiento de equipos"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
+      <article class="card lab-card" id="demo-08"><div class="card-top"><span class="num" style="color:var(--terra)">08</span><span class="status soon">Próximamente</span></div><h3>App de pedidos e inventario</h3><p>Registra pedidos, descuenta stock y avisa cuando hay que reponer, desde el celular.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pa"/></svg>Power Apps</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span></div><span class="vid-btn off"><span class="pl" aria-hidden="true"></span>Video próximamente</span></article>
     </div>
   </div>
 </section>
