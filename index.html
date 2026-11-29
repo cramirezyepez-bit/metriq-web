@@ -266,9 +266,45 @@ footer{padding-block:72px 0}
 .card .pic{border-radius:var(--r-sm);overflow:hidden;margin-top:8px;aspect-ratio:16/9;border:1px solid var(--line)}
 .card .pic img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.18) saturate(.92)}
 /* Videos */
-.reel .hero-vid{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:84%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid rgba(244,239,234,.14);box-shadow:0 18px 40px rgba(0,0,0,.35);background:#1E1C1B;opacity:0;transition:opacity .3s;z-index:2;pointer-events:none}
-.reel button[aria-pressed="true"] .hero-vid{opacity:1;transition-delay:.25s}
-@media (max-width:640px){.reel button[aria-pressed="true"]{flex-grow:9}.reel .hero-vid{width:86%;top:5%}}
+.pl-mini{width:0;height:0;border-left:9px solid var(--terra);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.showcase{background:var(--bg-deep);overflow:hidden;scroll-margin-top:60px}
+.sc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"head stage" "list stage" "cta stage";column-gap:clamp(32px,6vw,84px);align-items:start}
+.sc-head{grid-area:head}.sc-head h2{max-width:16ch;margin-top:14px}.sc-head h2 em{font-style:normal;color:var(--terra)}
+.sc-list{grid-area:list;list-style:none;margin:32px 0 0;padding:0;display:grid;gap:10px}
+.sc-list button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding:16px 20px 18px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden;transition:border-color .2s,transform .2s,background .2s}
+.sc-list button:hover{border-color:var(--soft)}
+.sc-list button:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.sc-list .n{font-family:var(--f-mono);font-size:.8rem;font-weight:600;color:var(--soft);padding-top:3px}
+.sc-list .q{font-weight:700;font-size:1.05rem;line-height:1.35}
+.sc-list .t{grid-column:2;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.sc-list .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:transparent}
+.sc-list .bar i{display:block;height:100%;width:0;background:var(--terra);transition:width .3s linear}
+.sc-list button[aria-selected="true"]{border-color:var(--terra);background:var(--card-in)}
+.sc-list button[aria-selected="true"] .n{color:var(--terra)}
+.sc-cta{grid-area:cta;margin-top:28px}
+.sc-stage{grid-area:stage;position:relative;width:100%;max-width:470px;justify-self:end;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#161514;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.sc-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.sc-prog{position:absolute;left:14px;right:14px;top:12px;display:flex;gap:6px;z-index:3;pointer-events:none}
+.sc-prog span{flex:1;height:3px;border-radius:3px;background:rgba(244,239,234,.3);overflow:hidden}
+.sc-prog i{display:block;height:100%;width:0;background:#F4EFEA;transition:width .3s linear}
+.sc-tag{position:absolute;left:14px;bottom:14px;z-index:3;font-family:var(--f-mono);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#F4EFEA;background:rgba(22,20,19,.72);padding:7px 12px;border-radius:999px;pointer-events:none}
+.sc-sound{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:14px;bottom:12px;z-index:4;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;background:rgba(22,20,19,.82);color:#F4EFEA;border:1.5px solid var(--terra);font-family:var(--f-mono);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.sc-sound svg{width:18px;height:18px}
+.sc-sound:focus-visible{outline:2px solid #F4EFEA;outline-offset:3px}
+.sc-sound[aria-pressed="true"]{background:var(--terra);color:var(--on-terra)}
+.sc-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:78px;height:78px;border-radius:50%;background:rgba(22,20,19,.78);display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.sc-big::before{content:"";border-left:22px solid #F4EFEA;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.sc-stage.paused .sc-big{opacity:1}
+@media (max-width:900px){
+  .sc{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "stage" "list" "cta"}
+  .sc-stage{justify-self:center;margin-top:28px;max-width:440px}
+  .sc-list{grid-auto-flow:column;grid-auto-columns:minmax(240px,70%);overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin-top:18px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .sc-list::-webkit-scrollbar{display:none}
+  .sc-list li{scroll-snap-align:start;display:flex}
+  .sc-list button{height:100%}
+  .sc-cta .btn{width:100%}
+}
+@media (max-width:560px){.sc-list{grid-auto-columns:80%}.sc-stage{border-radius:20px}.sc-tag{display:none}}
 .vid-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:4px;font-family:var(--f-mono);font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
 .vid-btn .pl{width:32px;height:32px;flex:none;border-radius:50%;background:var(--terra);display:grid;place-items:center;transition:transform .2s}
 .vid-btn .pl::before{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
@@ -343,7 +379,7 @@ footer{padding-block:72px 0}
       <p class="intro">Ordeno tus números y automatizo lo repetitivo: ventas, compras, facturación, caja, cobranzas, inventario y SUNAT, para que tu Pyme decida mejor y trabaje menos a mano.</p>
       <div class="btns">
         <a class="btn btn-terra" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar diagnóstico</a>
-        <a class="btn btn-out" href="#lab">Explorar el lab</a>
+        <a class="btn btn-out" href="#trabajo"><span class="pl-mini" aria-hidden="true"></span>Mira nuestro trabajo</a>
       </div>
     </div>
     <div class="reel" id="reel" role="group" aria-label="Unidades de METRIQ">
@@ -353,10 +389,39 @@ footer{padding-block:72px 0}
       <button aria-pressed="false" aria-label="Academy"><img src="img/academy.jpg" alt="Sala de capacitación con participantes"><span class="tick"></span><span class="cap"><b>Academy</b><span>Formación para tu equipo</span></span></button>
       <button aria-pressed="true" aria-label="Laboratorio" class="big">
         <img src="img/lab.jpg" alt="Equipo de trabajo revisando resultados en una laptop">
-        <video class="hero-vid" data-src="video/v01-loop.mp4" poster="video/v01-loop.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <span class="dash" aria-hidden="true">
+          <span class="dash-top"><b>Tablero comercial</b><small>Datos ficticios</small></span>
+          <span class="dash-kpis"><span><small>Ventas</small><b>S/ 128k</b></span><span><small>Margen</small><b>31%</b></span><span><small>Cobranza</small><b>87%</b></span></span>
+          <span class="dash-bars"><i style="height:42%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:60%"></i><i style="height:74%"></i><i class="hl" style="height:88%"></i></span>
+        </span>
         <span class="tick"></span><span class="cap"><b>Laboratorio</b><span>Demos con datos ficticios</span></span>
       </button>
     </div>
+  </div>
+</section>
+
+<section class="showcase" id="trabajo">
+  <div class="wrap sc">
+    <div class="sc-head">
+      <p class="label">Nuestro trabajo</p>
+      <h2>Mira cómo se ve <em>en tu negocio</em></h2>
+      <p class="intro">Cinco problemas que vive cualquier Pyme, resueltos en 40 segundos. Elige una pregunta y mira la solución en acción.</p>
+    </div>
+    <div class="sc-stage paused" id="scStage">
+      <div class="sc-prog" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      <video id="scVid" muted playsinline preload="none" poster="video/v01-reporte-automatico.jpg" aria-label="Video: Reporte automático"></video>
+      <span class="sc-big" aria-hidden="true"></span>
+      <span class="sc-tag" id="scTag">01 · Reporte automático</span>
+      <button class="sc-sound" id="scSound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>Activar sonido</span></button>
+    </div>
+    <ol class="sc-list" id="scList" role="tablist" aria-label="Videos de nuestro trabajo">
+      <li><button role="tab" aria-selected="true" data-v="v01-reporte-automatico" data-t="Reporte automático"><span class="n">01</span><span class="q">¿Cuántas horas pierde tu equipo cada semana armando el mismo reporte?</span><span class="t">Reporte automático</span><span class="bar"><i></i></span></button></li>
+      <li><button role="tab" aria-selected="false" data-v="v02-compras-aprobaciones" data-t="Compras y aprobaciones"><span class="n">02</span><span class="q">¿Cuánto tarda una compra en tu empresa desde que alguien la pide?</span><span class="t">Compras y aprobaciones</span><span class="bar"><i></i></span></button></li>
+      <li><button role="tab" aria-selected="false" data-v="v03-control-gastos" data-t="Control de gastos"><span class="n">03</span><span class="q">¿Cuántos comprobantes de gastos se pierden cada mes en tu empresa?</span><span class="t">Control de gastos</span><span class="bar"><i></i></span></button></li>
+      <li><button role="tab" aria-selected="false" data-v="v04-mantenimiento" data-t="Alertas preventivas"><span class="n">04</span><span class="q">¿Cuánto te cuesta que un equipo falle sin aviso?</span><span class="t">Alertas preventivas</span><span class="bar"><i></i></span></button></li>
+      <li><button role="tab" aria-selected="false" data-v="v05-cierre-sunat" data-t="Cierre de mes y SUNAT"><span class="n">05</span><span class="q">¿Tu cierre de mes depende de que nadie se enferme?</span><span class="t">Cierre de mes y SUNAT</span><span class="bar"><i></i></span></button></li>
+    </ol>
+    <div class="sc-cta btns"><a class="btn btn-terra" href="#laboratorio">Ver todas las demos</a></div>
   </div>
 </section>
 
@@ -832,11 +897,35 @@ footer{padding-block:72px 0}
   dlg.querySelector('.x').addEventListener('click',close);
   dlg.addEventListener('click',function(e){if(e.target===dlg)close();});
   dlg.addEventListener('close',stop);
-  var hv=document.querySelector('.hero-vid');
-  if(hv&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    new IntersectionObserver(function(es){es.forEach(function(en){
-      if(en.isIntersecting){if(!hv.getAttribute('src'))hv.src=hv.dataset.src;var p=hv.play();if(p&&p.catch)p.catch(function(){});}else{hv.pause();}
-    });},{threshold:.2}).observe(hv);
+  // Vitrina "Mira nuestro trabajo"
+  var st=document.getElementById('scStage');
+  if(st){
+    var sv=document.getElementById('scVid'),tabs=[].slice.call(document.querySelectorAll('#scList button')),list=document.getElementById('scList'),
+        segs=[].slice.call(st.querySelectorAll('.sc-prog i')),tag=document.getElementById('scTag'),snd=document.getElementById('scSound'),
+        cur=0,seen=false,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function bars(f){tabs.forEach(function(b,k){b.querySelector('.bar i').style.width=(k===cur?f*100:0)+'%';});
+      segs.forEach(function(s,k){s.style.width=(k<cur?100:k===cur?f*100:0)+'%';});}
+    function play(){var p=sv.play();if(p&&p.catch)p.catch(function(){st.classList.add('paused');});}
+    function go(i,auto){cur=(i+tabs.length)%tabs.length;var b=tabs[cur];
+      tabs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
+      sv.poster='video/'+b.dataset.v+'.jpg';sv.src='video/'+b.dataset.v+'.mp4';sv.setAttribute('aria-label','Video: '+b.dataset.t);
+      tag.textContent=b.querySelector('.n').textContent+' · '+b.dataset.t;bars(0);
+      if(list.scrollWidth>list.clientWidth+4){list.scrollTo({left:b.parentNode.offsetLeft-list.offsetLeft,behavior:'smooth'});}
+      if(auto!==false)play();}
+    tabs.forEach(function(b,k){b.addEventListener('click',function(){go(k);});});
+    sv.addEventListener('timeupdate',function(){if(sv.duration)bars(sv.currentTime/sv.duration);});
+    sv.addEventListener('ended',function(){go(cur+1);});
+    sv.addEventListener('play',function(){st.classList.remove('paused');});
+    sv.addEventListener('pause',function(){st.classList.add('paused');});
+    sv.addEventListener('click',function(){if(!sv.getAttribute('src'))go(cur);else if(sv.paused)play();else sv.pause();});
+    snd.addEventListener('click',function(){sv.muted=!sv.muted;snd.setAttribute('aria-pressed',sv.muted?'false':'true');
+      snd.querySelector('span').textContent=sv.muted?'Activar sonido':'Silenciar';if(!sv.getAttribute('src'))go(cur);else if(sv.paused)play();});
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(en){
+        if(en.isIntersecting){if(!seen){seen=true;if(!reduce)go(cur);}else if(sv.getAttribute('src')&&!reduce)play();}
+        else if(!sv.paused)sv.pause();
+      });},{threshold:.45}).observe(st);
+    }
   }
 })();
 </script>
