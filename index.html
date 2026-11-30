@@ -377,17 +377,20 @@ section{padding-block:clamp(44px,5.5vw,76px)}
   .sc-cta{margin-top:24px}
   .sc-list li{display:flex}.sc-list button{height:100%;align-content:center}
 }
-/* v17 */
+/* v18 */
 .member{max-width:1040px;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:center;padding:clamp(16px,2vw,24px)}
 .member .photo{width:100%}
 .member .body{padding:8px 8px 8px 0;gap:12px}
-.member .edu{margin-top:10px;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:14px}
-.member .edu .label{font-size:.74rem;color:var(--soft)}
-.edu-logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;align-items:center}
-.edu-logos li{display:flex;align-items:center;min-height:44px}
-.edu-logos img{display:block;height:40px;width:auto;max-width:100%;object-fit:contain;opacity:.92}
-@media (max-width:820px){.member{grid-template-columns:1fr;max-width:560px}.member .photo{max-width:340px;margin:0 auto}.member .body{padding:4px 6px 10px}}
-@media (max-width:480px){.edu-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}.edu-logos img{height:34px}}
+.edu{display:grid;gap:18px;justify-items:center;text-align:center}
+.edu .label{font-size:.74rem;color:var(--soft)}
+.edu-logos{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:clamp(16px,2.6vw,36px)}
+.edu-logos li{flex:0 1 auto;min-width:0;display:flex;align-items:center;justify-content:center}
+.edu-logos img{display:block;height:38px;width:auto;max-width:100%;object-fit:contain;opacity:.92}
+.member .edu{grid-column:1/-1;border-top:1px solid var(--line);padding:22px clamp(4px,1.5vw,16px) 8px}
+.edu-home{max-width:1040px;margin:40px auto 0;padding-top:28px;border-top:1px solid var(--line)}
+@media (max-width:820px){.member{grid-template-columns:1fr;max-width:560px}.member .photo{max-width:340px;margin:0 auto}.member .body{padding:4px 6px 0}
+ .edu-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;gap:22px 20px}.edu-home{max-width:460px;margin-top:32px}}
+@media (max-width:480px){.edu-logos img{height:32px}}
 /* v16 */
 .b-terra,.b-sand,.b-cream,.b-paper{background:var(--bg);color:var(--fg)}
 .b-terra{--bg:#E2673A;--bg-deep:#C9552B;--card:#F8EFE7;--card-in:#F0E2D6;--line:rgba(26,15,10,.22);--fg:#1A0F0A;--muted:#3B2216;--soft:#55331F;--terra:#1A0F0A;--terra-hi:#3A2216;--on-terra:#F4EFEA;--sand:#3B1A0A;--sand-btn:#1A0F0A;--clay:#3B2216;--stone:#3B2216;color-scheme:light}
@@ -582,6 +585,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
       <div class="creds"><span>MBA</span><span>LSS Black Belt</span><span>MIT Digital Transformation</span></div>
       <a class="icon-btn" href="https://www.linkedin.com/in/cristopher-ram%C3%ADrez/" target="_blank" rel="noopener" aria-label="LinkedIn de Cristopher Ramírez"><svg width="22" height="22"><use href="#in"/></svg></a>
     </article>
+    <div class="edu edu-home"><p class="label">Formación</p><ul class="edu-logos"><li><img src="img/edu/up.png" alt="Universidad del Pacífico" title="Universidad del Pacífico" loading="lazy"></li><li><img src="img/edu/esan.png" alt="ESAN Graduate School of Business" title="ESAN Graduate School of Business" loading="lazy"></li><li><img src="img/edu/mit.png" alt="Massachusetts Institute of Technology (MIT)" title="Massachusetts Institute of Technology (MIT)" loading="lazy"></li><li><img src="img/edu/lssi.png" alt="Lean Six Sigma Institute (LSSI)" title="Lean Six Sigma Institute (LSSI)" loading="lazy"></li><li><img src="img/edu/georgetown.png" alt="Georgetown University" title="Georgetown University" loading="lazy"></li><li><img src="img/edu/usil.png" alt="Escuela de Posgrado USIL" title="Escuela de Posgrado USIL" loading="lazy"></li></ul></div>
   </div>
 </section>
 
@@ -640,9 +644,9 @@ section{padding-block:clamp(44px,5.5vw,76px)}
         <h3>Cristopher Ramírez</h3>
         <p class="role">Fundador · METRIQ</p>
         <p>Especialista en transformación empresarial, mejora de procesos y Business Intelligence. Diseña soluciones de automatización, IA, apps y sistemas para Pymes. MBA (Universidad del Pacífico), Lean Six Sigma Black Belt y Digital Transformation (MIT). Docente de posgrado en USIL y Netcram, donde enseña Business Analytics, Lean Six Sigma e IA aplicada.</p>
-        <div class="edu"><p class="label">Formación</p><ul class="edu-logos"><li><img src="img/edu/up.png" alt="Universidad del Pacífico" title="Universidad del Pacífico" loading="lazy"></li><li><img src="img/edu/esan.png" alt="ESAN Graduate School of Business" title="ESAN Graduate School of Business" loading="lazy"></li><li><img src="img/edu/mit.png" alt="Massachusetts Institute of Technology (MIT)" title="Massachusetts Institute of Technology (MIT)" loading="lazy"></li><li><img src="img/edu/lssi.png" alt="Lean Six Sigma Institute (LSSI)" title="Lean Six Sigma Institute (LSSI)" loading="lazy"></li><li><img src="img/edu/georgetown.png" alt="Georgetown University" title="Georgetown University" loading="lazy"></li><li><img src="img/edu/usil.png" alt="Escuela de Posgrado USIL" title="Escuela de Posgrado USIL" loading="lazy"></li></ul></div>
         <a class="more" href="https://www.linkedin.com/in/cristopher-ram%C3%ADrez/" target="_blank" rel="noopener">LinkedIn →</a>
       </div>
+      <div class="edu"><p class="label">Formación</p><ul class="edu-logos"><li><img src="img/edu/up.png" alt="Universidad del Pacífico" title="Universidad del Pacífico" loading="lazy"></li><li><img src="img/edu/esan.png" alt="ESAN Graduate School of Business" title="ESAN Graduate School of Business" loading="lazy"></li><li><img src="img/edu/mit.png" alt="Massachusetts Institute of Technology (MIT)" title="Massachusetts Institute of Technology (MIT)" loading="lazy"></li><li><img src="img/edu/lssi.png" alt="Lean Six Sigma Institute (LSSI)" title="Lean Six Sigma Institute (LSSI)" loading="lazy"></li><li><img src="img/edu/georgetown.png" alt="Georgetown University" title="Georgetown University" loading="lazy"></li><li><img src="img/edu/usil.png" alt="Escuela de Posgrado USIL" title="Escuela de Posgrado USIL" loading="lazy"></li></ul></div>
     </article>
   </div>
 </section>
