@@ -377,6 +377,10 @@ section{padding-block:clamp(44px,5.5vw,76px)}
   .sc-cta{margin-top:24px}
   .sc-list li{display:flex}.sc-list button{height:100%;align-content:center}
 }
+/* v20 */
+.avatar.has-img,.photo.has-img{background:var(--card);padding:0;overflow:hidden;border-style:solid}
+.avatar.has-img img,.photo.has-img img{display:block;width:100%;height:100%;object-fit:cover}
+.avatar.has-img img{object-position:50% 30%}
 /* v18 */
 .member{max-width:1040px;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:center;padding:clamp(16px,2vw,24px)}
 .member .photo{width:100%}
@@ -578,7 +582,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     <h2>Quién construye contigo</h2>
     <p class="intro">Estrategia, tecnología y formación para transformar cómo trabaja tu negocio.</p>
     <article class="person">
-      <div class="avatar"><span>Tu foto</span></div>
+      <div class="avatar has-img"><img src="img/fundador-avatar.jpg" alt="Cristopher Ramírez, fundador de METRIQ" width="300" height="300"></div>
       <h3>Cristopher Ramírez</h3>
       <p class="role">Fundador · METRIQ</p>
       <p>Especialista en transformación empresarial, Business Intelligence y automatización. Diseña soluciones con IA, apps y sistemas para Pymes. Docente de posgrado en Business Analytics.</p>
@@ -639,7 +643,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     <p class="label">Equipo</p>
     <h2>La persona detrás de METRIQ</h2>
     <article class="member">
-      <div class="photo"><span>Tu foto profesional</span></div>
+      <div class="photo has-img"><img src="img/fundador.jpg" alt="Cristopher Ramírez, fundador de METRIQ" width="480" height="600" loading="lazy"></div>
       <div class="body">
         <h3>Cristopher Ramírez</h3>
         <p class="role">Fundador · METRIQ</p>
