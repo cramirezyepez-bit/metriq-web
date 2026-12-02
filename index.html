@@ -388,6 +388,76 @@ section{padding-block:clamp(44px,5.5vw,76px)}
 .exp .edu-logos img.w{height:24px}
 @media (max-width:820px){.exp .edu-logos li:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:480px){.exp .edu-logos img{height:32px}.exp .edu-logos img.w{height:21px}}
+/* v24 */
+.h24 .hero-grid{grid-template-columns:1.15fr .85fr}
+.h24 h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:22px 0 26px}
+.h24-photo{margin:0;position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;max-width:440px;justify-self:end;width:100%}
+.h24-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.h24-photo figcaption{position:absolute;left:16px;bottom:16px;font:600 .72rem var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--terra);background:rgba(22,21,20,.82);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.h24-stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:clamp(36px,5vw,56px)}
+.h24-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.h24-stats b{display:block;font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--terra);line-height:1.05;letter-spacing:-.02em}
+.h24-stats span{display:block;margin-top:8px;color:var(--muted);font-size:.95rem;max-width:24ch}
+.h24-sec{padding-block:clamp(64px,9vw,112px)}
+.h24-sec h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-top:14px}
+.h24-sec h2 em{font-style:normal;color:var(--terra)}
+.h24-sec .intro{max-width:60ch}
+.res-grid-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.res-grid-list>.res{grid-column:span 2}.res-grid-list>.res:nth-child(-n+2){grid-column:span 3}
+.res-grid-list{grid-template-columns:repeat(6,minmax(0,1fr))}
+.res-grid-list>.res:nth-child(-n+2) .res-cover{aspect-ratio:16/6}
+.res{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.res-cover{position:relative;aspect-ratio:16/8;background:linear-gradient(135deg,#2E211B,#1C1B1A 60%);border-bottom:1px solid var(--line);overflow:hidden}
+.res-n{position:absolute;left:16px;top:14px;font:600 .72rem var(--f-mono);letter-spacing:.18em;color:var(--terra)}
+.res-xl{position:absolute;right:16px;top:12px;width:28px;height:28px}
+.res-grid{position:absolute;left:16px;right:16px;bottom:-10px;height:62%;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;transform:perspective(500px) rotateX(18deg);transform-origin:bottom}
+.res-grid i{background:rgba(244,239,234,.07);border:1px solid rgba(244,239,234,.1);border-radius:4px}
+.res-grid i:nth-child(2),.res-grid i:nth-child(6){background:rgba(226,106,61,.55);border-color:transparent}
+.res-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.res-tag{display:flex;gap:8px;flex-wrap:wrap}
+.res-tag span{font:600 .7rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.res-tag span:first-child{color:var(--terra);border-color:rgba(226,106,61,.45)}
+.res h3{font-size:1.3rem;font-weight:700}
+.res p{color:var(--muted);font-size:.97rem}
+.res-go{margin-top:auto;padding-top:6px;color:var(--terra);font-weight:700;text-decoration:none}
+.res-go:hover{color:var(--terra-hi)}
+.h24-callout{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:rgba(226,106,61,.08);border:1px solid rgba(226,106,61,.4);border-radius:var(--r);padding:clamp(22px,3vw,32px)}
+.h24-callout h3{font-size:1.4rem;font-weight:700}
+.h24-callout p{color:var(--muted);margin-top:6px}
+.h24-line{position:relative;display:flex;justify-content:space-between;margin:34px 16.6% 0;height:10px}
+.h24-line::before{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:var(--line)}
+.h24-line i{position:relative;width:10px;height:10px;border-radius:50%;border:1px solid var(--soft);background:var(--bg)}
+.mom-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.mom{display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;text-decoration:none;color:var(--fg);transition:border-color .15s,transform .15s}
+.mom:hover{border-color:var(--terra);transform:translateY(-2px)}
+.mom .label{font-size:.72rem}
+.mom h3{font-size:1.25rem;font-weight:700;line-height:1.3}
+.mom .go{margin-top:auto;color:var(--terra);font-weight:700;font-size:.95rem}
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.svc{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px}
+.svc.hl{border-color:var(--terra);box-shadow:0 0 0 1px var(--terra) inset}
+.svc .label{font-size:.72rem}
+.svc h3{font-size:1.4rem;font-weight:700}
+.svc p:not(.label){color:var(--muted);font-size:.97rem}
+.svc .btn{margin-top:auto;padding:13px 20px;font-size:.95rem}
+.res-go{background:none;border:0;padding:6px 0 0;font:700 1rem var(--f-sans);cursor:pointer;text-align:left}
+.lead{width:min(460px,calc(100vw - 32px));border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--fg);padding:0}
+.lead::backdrop{background:rgba(10,9,8,.72)}
+.lead form{position:relative;display:grid;gap:12px;padding:28px 24px 22px}
+.lead h3{font-size:1.5rem;font-weight:700}
+.lead-res{color:var(--muted);font-size:.95rem}.lead-res b{color:var(--fg)}
+.lead label{display:grid;gap:6px;font-size:.9rem;color:var(--muted)}
+.lead input:not([type=checkbox]){font:1rem var(--f-sans);color:var(--fg);background:var(--card-in);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lead input:focus{outline:2px solid var(--terra);outline-offset:1px}
+.lead .lead-ok{display:flex;gap:10px;align-items:flex-start;font-size:.85rem}
+.lead .lead-ok input{margin-top:3px;accent-color:var(--terra)}
+.lead a{color:var(--terra)}
+.lead-err{color:#F08A6A;font-size:.88rem}
+.lead-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}.lead-btns .btn{padding:12px 20px;font-size:.95rem}
+.lead-note{font-size:.8rem;color:var(--soft)}
+.lead-x{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--soft);font-size:1.6rem;cursor:pointer}
+@media (max-width:980px){.h24 .hero-grid{grid-template-columns:1fr}.h24-photo{justify-self:center;max-width:420px}.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.res-grid-list{grid-template-columns:repeat(2,minmax(0,1fr))}.res-grid-list>.res,.res-grid-list>.res:nth-child(-n+2){grid-column:auto}.res-grid-list>.res:last-child{grid-column:1/-1}.h24-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.res-grid-list,.svc-grid,.mom-grid{grid-template-columns:1fr}.res-cover,.res-grid-list>.res:nth-child(-n+2) .res-cover{aspect-ratio:16/6}.h24-photo{max-width:340px}.h24-line{display:none}.h24-callout{flex-direction:column;align-items:flex-start}.h24-callout .btn{width:100%}.h24-stats-grid{gap:22px 18px}}
 /* v18 */
 .member{max-width:1040px;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:center;padding:clamp(16px,2vw,24px)}
 .member .photo{width:100%}
@@ -455,10 +525,10 @@ section{padding-block:clamp(44px,5.5vw,76px)}
   <div class="wrap nav">
     <a class="logo" href="#inicio" aria-label="METRIQ, inicio"><svg class="mark wm" width="145" height="36" role="img" aria-label="METRIQ"><use href="#mq"/></svg></a>
     <ul class="nav-links">
-      <li><a href="#nosotros"><span class="s1">/</span>Nosotros</a></li>
-      <li><a href="#soluciones"><span class="s2">/</span>Soluciones</a></li>
-      <li><a href="#academy"><span class="s3">/</span>Academy</a></li>
-      <li><a href="#laboratorio"><span class="s4">/</span>Laboratorio</a></li>
+      <li><a href="#recursos"><span class="s1">/</span>Recursos</a></li>
+      <li><a href="#servicios-inicio"><span class="s2">/</span>Servicios</a></li>
+      <li><a href="#trabajo"><span class="s3">/</span>En acción</a></li>
+      <li><a href="#equipo"><span class="s4">/</span>Sobre mí</a></li>
     </ul>
     <div class="nav-right">
       <a class="btn btn-terra nav-cta" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar diagnóstico</a>
@@ -470,11 +540,11 @@ section{padding-block:clamp(44px,5.5vw,76px)}
         <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path id="burgerPath" d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
       </button>
     </div>
-    <nav class="menu-panel" id="menuPanel" aria-label="Menú">
-      <a class="m" href="#nosotros"><span class="s1">/</span>Nosotros</a>
-      <a class="m" href="#soluciones"><span class="s2">/</span>Soluciones</a>
-      <a class="m" href="#academy"><span class="s3">/</span>Academy</a>
-      <a class="m" href="#laboratorio"><span class="s4">/</span>Laboratorio</a>
+    <nav class="menu-panel" id="menuPanel" aria-label="Menú"
+      <a class="m" href="#recursos"><span class="s1">/</span>Recursos</a>
+      <a class="m" href="#servicios-inicio"><span class="s2">/</span>Servicios</a>
+      <a class="m" href="#trabajo"><span class="s3">/</span>En acción</a>
+      <a class="m" href="#equipo"><span class="s4">/</span>Sobre mí</a>
       <a class="btn btn-terra" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar diagnóstico</a>
     </nav>
   </div>
@@ -483,31 +553,65 @@ section{padding-block:clamp(44px,5.5vw,76px)}
 <main>
 <!-- ================= INICIO ================= -->
 <div class="page" data-page="inicio">
-<section class="hero t-dark" id="inicio">
+<section class="hero t-dark h24" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow"><svg class="mark all" width="34" height="34"><use href="#mk"/></svg><span class="label">Make intelligence work</span></div>
-      <h1>Tu negocio funcionando con <em>datos e IA</em></h1>
-      <p class="intro">Ordeno tus números y automatizo lo repetitivo: ventas, compras, facturación, caja, cobranzas, inventario y SUNAT, para que tu Pyme decida mejor y trabaje menos a mano.</p>
+      <p class="label">Cristopher Ramírez · Fundador de METRIQ</p>
+      <h1>Tu Pyme ya tiene los datos. <em>Hagámoslos trabajar.</em></h1>
+      <p class="intro">Ordeno tus números y automatizo lo repetitivo: ventas, compras, facturación, caja, cobranzas, inventario y SUNAT, para que tu negocio decida mejor y trabaje menos a mano.</p>
       <div class="btns">
-        <a class="btn btn-terra" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar diagnóstico</a>
-        <a class="btn btn-out" href="#trabajo"><span class="pl-mini" aria-hidden="true"></span>Mira nuestro trabajo</a>
+        <a class="btn btn-terra" href="#momento">Ver en qué momento estás →</a>
+        <a class="btn btn-out" href="#recursos">Descargar recursos gratis</a>
       </div>
     </div>
-    <div class="reel" id="reel" role="group" aria-label="Unidades de METRIQ">
-      <button aria-pressed="false" aria-label="Consulting"><img src="img/consulting.jpg" alt="Equipo reunido revisando información en laptops"><span class="tick"></span><span class="cap"><b>Consulting</b><span>Diagnóstico y estrategia</span></span></button>
-      <button aria-pressed="false" aria-label="Automation"><img src="img/automation.jpg" alt="Venta en un pequeño negocio con pago desde el celular"><span class="tick"></span><span class="cap"><b>Automation</b><span>Procesos que se hacen solos</span></span></button>
-      <button aria-pressed="false" aria-label="Development"><img src="img/development.jpg" alt="Laptop con un tablero de indicadores"><span class="tick"></span><span class="cap"><b>Development</b><span>BI, apps y sistemas</span></span></button>
-      <button aria-pressed="false" aria-label="Academy"><img src="img/academy.jpg" alt="Sala de capacitación con participantes"><span class="tick"></span><span class="cap"><b>Academy</b><span>Formación para tu equipo</span></span></button>
-      <button aria-pressed="true" aria-label="Laboratorio" class="big">
-        <img src="img/lab.jpg" alt="Equipo de trabajo revisando resultados en una laptop">
-        <span class="dash" aria-hidden="true">
-          <span class="dash-top"><b>Tablero comercial</b><small>Demo</small></span>
-          <span class="dash-kpis"><span><small>Ventas</small><b>S/ 128k</b></span><span><small>Margen</small><b>31%</b></span><span><small>Cobranza</small><b>87%</b></span></span>
-          <span class="dash-bars"><i style="height:42%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:60%"></i><i style="height:74%"></i><i class="hl" style="height:88%"></i></span>
-        </span>
-        <span class="tick"></span><span class="cap"><b>Laboratorio</b><span>Demos</span></span>
-      </button>
+    <figure class="h24-photo"><img src="img/fundador.jpg" alt="Cristopher Ramírez, fundador de METRIQ" width="480" height="600"><figcaption>Base · Lima, Perú</figcaption></figure>
+  </div>
+</section>
+
+<section class="h24-stats t-dark" aria-label="En cifras">
+  <div class="wrap h24-stats-grid">
+    <div><b>10+</b><span>años mejorando procesos y operaciones de empresas</span></div>
+    <div><b>MBA</b><span>Universidad del Pacífico</span></div>
+    <div><b>Black Belt</b><span>Lean Six Sigma</span></div>
+    <div><b>5</b><span>plantillas gratuitas listas para usar en tu negocio</span></div>
+  </div>
+</section>
+
+<section class="t-dark h24-sec" id="recursos">
+  <div class="wrap">
+    <p class="label">01 · Recursos gratuitos</p>
+    <h2>Empieza por acá: <em>plantillas gratis.</em></h2>
+    <p class="intro">Las mismas herramientas que construyo en el Laboratorio, con datos de ejemplo para que las pruebes y las adaptes a tu negocio. Déjame tu nombre y correo y te las envío sin costo.</p>
+    <div class="res-grid-list"><article class="res"><div class="res-cover" aria-hidden="true"><span class="res-n">MVP 01</span><svg class="res-xl"><use href="#lg-xl"/></svg><span class="res-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="res-body"><p class="res-tag"><span>Ventas</span><span>Excel + guía PDF</span></p><h3>Reporte comercial automático</h3><p>Panel de ventas y margen con 8 alertas y un resumen listo para gerencia. Incluye el flujo que lo envía solo por correo.</p><button class="res-go" type="button" data-res="Reporte comercial automático">Recibir gratis →</button></div></article><article class="res"><div class="res-cover" aria-hidden="true"><span class="res-n">MVP 02</span><svg class="res-xl"><use href="#lg-xl"/></svg><span class="res-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="res-body"><p class="res-tag"><span>Cobranzas</span><span>Excel + guía PDF</span></p><h3>Cobranza por WhatsApp</h3><p>Agenda diaria de cobranza, panel de deuda y plantillas de mensajes de WhatsApp para recordar pagos sin perseguir a nadie.</p><button class="res-go" type="button" data-res="Cobranza por WhatsApp">Recibir gratis →</button></div></article><article class="res"><div class="res-cover" aria-hidden="true"><span class="res-n">MVP 03</span><svg class="res-xl"><use href="#lg-xl"/></svg><span class="res-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="res-body"><p class="res-tag"><span>Caja</span><span>Excel + guía PDF</span></p><h3>Gastos y caja chica</h3><p>Bandeja de revisión de comprobantes, rendición semanal imprimible y panel de gastos por responsable y categoría.</p><button class="res-go" type="button" data-res="Gastos y caja chica">Recibir gratis →</button></div></article><article class="res"><div class="res-cover" aria-hidden="true"><span class="res-n">MVP 04</span><svg class="res-xl"><use href="#lg-xl"/></svg><span class="res-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="res-body"><p class="res-tag"><span>SUNAT</span><span>Excel + guía PDF</span></p><h3>Conciliación SIRE y bancos</h3><p>Cruza tu registro de compras con la propuesta del SIRE y tu banco con el libro bancos para cerrar el mes sin sorpresas.</p><button class="res-go" type="button" data-res="Conciliación SIRE y bancos">Recibir gratis →</button></div></article><article class="res"><div class="res-cover" aria-hidden="true"><span class="res-n">MVP 05</span><svg class="res-xl"><use href="#lg-xl"/></svg><span class="res-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="res-body"><p class="res-tag"><span>Finanzas</span><span>Excel + guía PDF</span></p><h3>Flujo de caja a 13 semanas</h3><p>Proyección semanal con tres escenarios, cobranza esperada por factura y pagos programados para anticipar meses ajustados.</p><button class="res-go" type="button" data-res="Flujo de caja a 13 semanas">Recibir gratis →</button></div></article></div>
+    <div class="h24-callout"><div><h3>¿Ya probaste alguna y quieres aplicarla a tu negocio?</h3><p>Agendamos una llamada uno a uno y armamos el plan para tu caso.</p></div><a class="btn btn-terra" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar reunión 1:1 →</a></div>
+  </div>
+</section>
+
+<section class="t-dark h24-sec" id="momento">
+  <div class="wrap">
+    <p class="label">02 · Filtro</p>
+    <h2>¿En qué momento estás?</h2>
+    <div class="h24-line" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="mom-grid">
+      <a class="mom" href="#recursos"><span class="label">Momento 01</span><h3>Tengo mis números en Excel sueltos y no sé por dónde empezar.</h3><span class="go">Ver plantillas gratis →</span></a>
+      <a class="mom" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener"><span class="label">Momento 02</span><h3>Ya uso herramientas, pero mi equipo sigue haciendo todo a mano.</h3><span class="go">Agendar reunión 1:1 →</span></a>
+      <a class="mom" href="#servicios-inicio"><span class="label">Momento 03</span><h3>Quiero automatizar un proceso completo o tener un sistema a medida.</h3><span class="go">Ver formas de trabajar →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="t-dark h24-sec" id="servicios-inicio">
+  <div class="wrap">
+    <p class="label">03 · Servicios</p>
+    <h2>Formas de trabajar <em>conmigo.</em></h2>
+    <p class="intro">Desde una revisión puntual hasta un proyecto completo. Cada servicio está pensado para un momento distinto de tu negocio.</p>
+    <div class="svc-grid">
+      <article class="svc hl"><p class="label">One-on-One · Empieza aquí</p><h3>Diagnóstico Express 1:1</h3><p>Una llamada privada tú y yo: reviso tus procesos y tus datos, dónde se pierden tiempo y dinero, tres oportunidades priorizadas y qué automatizar primero.</p><a class="btn btn-terra" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar reunión 1:1 →</a></article>
+      <article class="svc"><p class="label">Consulting</p><h3>Transformación de procesos</h3><p>Mapeo de ventas, compras, facturación, caja, cobranzas, inventario y SUNAT, indicadores y hoja de ruta de datos e IA.</p><a class="btn btn-terra" href="https://wa.me/51989472169?text=Hola%20Cristopher%2C%20quiero%20saber%20m%C3%A1s%20de%20Consulting%3A%20transformaci%C3%B3n%20de%20procesos." target="_blank" rel="noopener">Consultar →</a></article>
+      <article class="svc"><p class="label">Automation</p><h3>Procesos que se hacen solos</h3><p>Cotizaciones, recordatorios de cobranza, registro de gastos, cruce con SUNAT y reportes automáticos con Excel, correo y WhatsApp.</p><a class="btn btn-terra" href="https://wa.me/51989472169?text=Hola%20Cristopher%2C%20quiero%20automatizar%20un%20proceso%20de%20mi%20negocio." target="_blank" rel="noopener">Consultar →</a></article>
+      <article class="svc"><p class="label">Development</p><h3>BI, apps y sistemas</h3><p>Tableros de ventas, margen, caja y cobranza en Power BI, apps a medida para pedidos o inventario y asistentes de IA.</p><a class="btn btn-terra" href="https://wa.me/51989472169?text=Hola%20Cristopher%2C%20quiero%20un%20tablero%2C%20app%20o%20sistema%20a%20medida." target="_blank" rel="noopener">Consultar →</a></article>
+      <article class="svc"><p class="label">Academy</p><h3>Capacitación para equipos</h3><p>Formación práctica in-company en Business Intelligence, automatización, IA y mejora de procesos, presencial o remota.</p><a class="btn btn-terra" href="https://wa.me/51989472169?text=Hola%20Cristopher%2C%20quiero%20cotizar%20una%20capacitaci%C3%B3n%20para%20mi%20equipo." target="_blank" rel="noopener">Cotizar capacitación →</a></article>
+      <article class="svc"><p class="label">Laboratorio</p><h3>Demos que puedes ver funcionando</h3><p>Prototipos con datos de ejemplo para que veas la solución antes de invertir en ella.</p><a class="btn btn-terra" href="#trabajo">Ver demos →</a></article>
     </div>
   </div>
 </section>
@@ -515,7 +619,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
 <section class="showcase" id="trabajo">
   <div class="wrap sc">
     <div class="sc-head">
-      <p class="label">Nuestro trabajo</p>
+      <p class="label">04 · En acción</p>
       <h2>Mira cómo se ve <em>en tu negocio</em></h2>
       <p class="intro">Cinco problemas que vive cualquier Pyme, resueltos en 40 segundos. Elige una pregunta y mira la solución en acción.</p>
     </div>
@@ -535,38 +639,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
       <li><button role="tab" aria-selected="false" data-v="v04-mantenimiento" data-t="Alertas preventivas"><span class="n">04</span><span class="q">¿Cuánto te cuesta que un equipo falle sin aviso?</span><span class="t">Alertas preventivas</span><span class="bar"><i></i></span></button></li>
       <li><button role="tab" aria-selected="false" data-v="v05-cierre-sunat" data-t="Cierre de mes y SUNAT"><span class="n">05</span><span class="q">¿Tu cierre de mes depende de que nadie se enferme?</span><span class="t">Cierre de mes y SUNAT</span><span class="bar"><i></i></span></button></li>
     </ol>
-    <div class="sc-cta btns"><a class="btn btn-terra" href="#laboratorio">Ver todas las demos</a></div>
-  </div>
-</section>
-
-<section id="lab">
-  <div class="wrap">
-    <p class="label">El lab</p>
-    <p class="intro">Soluciones para llevar datos, automatización e IA a tu negocio. Academy para que tu equipo aprenda a usarlas. Todo con el mismo método.</p>
-    <div class="lab-blocks">
-      <article class="block terra">
-        <div class="block-head"><svg class="mark" width="44" height="44"><use href="#mk"/></svg><h3><i>/</i>Soluciones</h3></div>
-        <p class="sub">Pymes y negocios</p>
-        <p class="desc">Ayudo a Pymes a ordenar sus procesos y convertir sus datos en decisiones: Business Intelligence, automatización, apps y sistemas a medida, e IA aplicada a ventas, compras, facturación, gastos y caja, cobranzas, inventario y SUNAT.</p>
-        <div class="items">
-          <div class="item"><code>/ Consulting</code><span>Diagnóstico y transformación de procesos</span></div>
-          <div class="item"><code>/ Automation</code><span>Facturación, cobranzas, caja y reportes automáticos</span></div>
-          <div class="item"><code>/ Development</code><span>Tableros BI, apps y sistemas a medida</span></div>
-        </div>
-        <a class="btn btn-terra" href="#soluciones">Ver soluciones</a>
-      </article>
-      <article class="block sand">
-        <div class="block-head"><svg class="mark sand" width="44" height="44"><use href="#mk"/></svg><h3><i>/</i>Academy</h3></div>
-        <p class="sub">Equipos y líderes</p>
-        <p class="desc">Formación práctica para que tu equipo use los datos y las herramientas en su día a día: Business Intelligence, automatización, IA y mejora de procesos.</p>
-        <div class="items">
-          <div class="item"><code>/ In-company</code><span>Programas a medida para tu equipo</span></div>
-          <div class="item"><code>/ BI &amp; Analytics</code><span><svg class="ti" aria-hidden="true"><use href="#lg-pbi"/></svg>Power BI y <svg class="ti" aria-hidden="true"><use href="#lg-xl"/></svg>Excel para el negocio</span></div>
-          <div class="item"><code>/ IA aplicada</code><span>IA y automatización para equipos</span></div>
-        </div>
-        <a class="btn btn-sand" href="#academy">Ver Academy</a>
-      </article>
-    </div>
+    <div class="sc-cta btns"><a class="btn btn-terra" href="#recursos">Recibir las plantillas gratis</a></div>
   </div>
 </section>
 
@@ -585,7 +658,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
 
 <section class="team t-dark" id="equipo">
   <div class="wrap">
-    <p class="label">Equipo</p>
+    <p class="label">05 · Quién soy</p>
     <h2>Quién construye contigo</h2>
     <p class="intro">Estrategia, tecnología y formación para transformar cómo trabaja tu negocio.</p>
     <article class="member">
@@ -625,248 +698,22 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     <div class="contact-line"><span>Correo: <span class="ph">cramirezyepez@gmail.com</span></span><span>WhatsApp y llamadas: <span class="ph">+51 989 472 169</span></span></div>
   </div>
 </section>
+<dialog class="lead" id="leadDlg" aria-labelledby="leadT"><form id="leadForm" method="dialog" novalidate>
+  <button class="lead-x" type="button" value="cancel" aria-label="Cerrar">×</button>
+  <p class="label">Recurso gratuito</p>
+  <h3 id="leadT">Antes de recibirlo</h3>
+  <p class="lead-res">Tu plantilla: <b id="leadRes">—</b></p>
+  <label>Nombre *<input name="n" required autocomplete="name"></label>
+  <label>Correo *<input name="e" type="email" required autocomplete="email"></label>
+  <label>Empresa (opcional)<input name="c" autocomplete="organization"></label>
+  <label class="lead-ok"><input name="ok" type="checkbox" required><span>Acepto recibir el recurso y contenido de METRIQ por correo. Ver <a href="#privacidad">política de privacidad</a>.</span></label>
+  <p class="lead-err" id="leadErr" hidden>Completa tu nombre, un correo válido y acepta recibir el contenido.</p>
+  <div class="lead-btns"><button class="btn btn-out" type="button" value="cancel">Cancelar</button><button class="btn btn-terra" type="submit">Recibir gratis</button></div>
+  <p class="lead-note">Se abrirá WhatsApp con tu pedido listo para enviar. Te respondo con el archivo.</p>
+</form></dialog>
 </div>
 
 <!-- ================= NOSOTROS ================= -->
-<div class="page" data-page="nosotros" hidden>
-<section class="p-hero b-terra">
-  <div class="wrap">
-    <p class="label">Quiénes somos</p>
-    <h1>Un laboratorio donde los datos se convierten en decisiones</h1>
-    <p class="intro">METRIQ nace para ayudar a las Pymes a transformar cómo trabajan, con Business Intelligence, automatización, IA, apps y sistemas que se usan desde la primera semana.</p>
-  </div>
-</section>
-<section class="b-cream">
-  <div class="wrap split">
-    <h2>Nuestra propuesta</h2>
-    <div class="prose">
-      <p>No vendo tecnología por moda. Reviso cómo vendes, compras, facturas, cobras y manejas tu caja, priorizo lo que más impacto tiene y construyo soluciones simples que tu equipo puede usar y mantener.</p>
-      <p>En paralelo, formo a las personas para que aprovechen los datos y las herramientas, porque una mejora solo dura si el equipo puede sostenerla.</p>
-      <p>Los casos reales se publicarán solo con resultados verificados y autorización del cliente.</p>
-    </div>
-  </div>
-</section>
-<section class="t-dark">
-  <div class="wrap">
-    <p class="label">Equipo</p>
-    <h2>La persona detrás de METRIQ</h2>
-    <article class="member">
-      <div class="photo has-img"><img src="img/fundador.jpg" alt="Cristopher Ramírez, fundador de METRIQ" width="480" height="600" loading="lazy"></div>
-      <div class="body">
-        <h3>Cristopher Ramírez</h3>
-        <p class="role">Fundador · METRIQ</p>
-        <p>Especialista en transformación empresarial, mejora de procesos y Business Intelligence. Diseña soluciones de automatización, IA, apps y sistemas para Pymes. MBA (Universidad del Pacífico), Lean Six Sigma Black Belt y Digital Transformation (MIT). Docente de posgrado en USIL, donde enseña Business Analytics, Lean Six Sigma e IA aplicada.</p>
-        <a class="more" href="https://www.linkedin.com/in/cristopher-ram%C3%ADrez/" target="_blank" rel="noopener">LinkedIn →</a>
-      </div>
-      <div class="edu"><p class="label">Formación</p><ul class="edu-logos"><li><img src="img/edu/up.png" alt="Universidad del Pacífico" title="Universidad del Pacífico" loading="lazy"></li><li><img src="img/edu/esan.png" alt="ESAN Graduate School of Business" title="ESAN Graduate School of Business" loading="lazy"></li><li><img src="img/edu/mit.png" alt="Massachusetts Institute of Technology (MIT)" title="Massachusetts Institute of Technology (MIT)" loading="lazy"></li><li><img src="img/edu/lssi.png" alt="Lean Six Sigma Institute (LSSI)" title="Lean Six Sigma Institute (LSSI)" loading="lazy"></li><li><img src="img/edu/georgetown.png" alt="Georgetown University" title="Georgetown University" loading="lazy"></li><li><img src="img/edu/usil.png" alt="Escuela de Posgrado USIL" title="Escuela de Posgrado USIL" loading="lazy"></li></ul></div><div class="edu exp"><p class="label">Experiencia</p><ul class="edu-logos"><li><img src="img/exp/sigma.png" alt="Sigma" title="Sigma" loading="lazy"></li><li><img src="img/exp/laive.png" alt="LAIVE" title="LAIVE" loading="lazy"></li><li><img src="img/exp/yanbal.png" alt="Yanbal" title="Yanbal" class="w" loading="lazy"></li><li><img src="img/edu/usil.png" alt="Escuela de Posgrado USIL" title="Escuela de Posgrado USIL" loading="lazy"></li><li><img src="img/exp/netcram.png" alt="Netcram Consultores" title="Netcram Consultores" class="w" loading="lazy"></li><li><img src="img/exp/elevate.png" alt="Elévate Perú" title="Elévate Perú" class="w" loading="lazy"></li><li><img src="img/exp/doceum.png" alt="Doceum Academy" title="Doceum Academy" class="w" loading="lazy"></li></ul></div>
-    </article>
-  </div>
-</section>
-<section class="cta b-terra">
-  <div class="wrap">
-    <h2>¿Quieres trabajar conmigo?</h2>
-    <p class="sub-cta">Agenda una llamada o escríbeme para ver cómo podemos ayudarte.</p>
-    <div class="btns"><a class="btn btn-terra" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar llamada</a><a class="btn btn-out" href="https://wa.me/51989472169" target="_blank" rel="noopener">Escríbeme</a></div>
-  </div>
-</section>
-</div>
-
-<!-- ================= SOLUCIONES ================= -->
-<div class="page" data-page="soluciones" hidden>
-<section class="p-hero t-dark">
-  <div class="wrap">
-    <p class="label">/ Soluciones</p>
-    <h1>La tecnología suma cuando resuelve algo <em>concreto</em></h1>
-    <p class="intro">Trabajo con Pymes que necesitan ordenar sus números y automatizar sus procesos sin perder meses en pilotos sin dirección.</p>
-    <div class="btns stack"><a class="btn btn-terra" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar llamada</a><a class="btn btn-out" href="#servicios">Ver servicios</a></div>
-  </div>
-</section>
-<section class="b-cream">
-  <div class="wrap split">
-    <h2>El problema que resolvemos</h2>
-    <div class="prose">
-      <p>Muchas Pymes tienen su información repartida entre Excel, el sistema de facturación, WhatsApp y el correo. Las cotizaciones y los reportes se arman a mano, la cobranza depende de la memoria de alguien y cada área tiene su propia versión de los números. Nadie sabe con certeza cuánta caja queda para la semana, el stock no cuadra y el contador recibe las facturas a última hora, con riesgo de errores en el IGV.</p>
-      <p>METRIQ acorta ese camino con diagnóstico, una solución mínima que se mide y acompañamiento hasta que tu equipo la usa solo.</p>
-    </div>
-  </div>
-</section>
-<section class="b-terra">
-  <div class="wrap">
-    <p class="label">Procesos</p>
-    <h2>Ordenamos tus números y automatizamos lo repetitivo</h2>
-    <div class="cards three">
-      <article class="card sm"><h3>Ventas y facturación</h3><p>Cotizaciones, pedidos y comprobantes en un solo flujo, con ventas y margen visibles cada mañana.</p><button class="vid-btn" type="button" data-video="v01-reporte-automatico" data-title="Reporte que se arma solo"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
-      <article class="card sm"><h3>Compras y proveedores</h3><p>Registro de compras ordenado, precios comparables y pagos a proveedores bajo control.</p><button class="vid-btn" type="button" data-video="v02-compras-aprobaciones" data-title="Compras con aprobaciones"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
-      <article class="card sm"><h3>Gastos y caja</h3><p>Cuánto entra, cuánto sale y cuánta caja te queda para la semana, sin esperar al cierre del mes.</p><button class="vid-btn" type="button" data-video="v03-control-gastos" data-title="Gastos y comprobantes con IA"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
-      <article class="card sm"><h3>Cobranzas</h3><p>Clientes que te deben, alertas de vencimiento y recordatorios por WhatsApp que salen solos.</p><button class="vid-btn" type="button" data-video="v01-reporte-automatico" data-title="Reporte con alertas de cobranza"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
-      <article class="card sm"><h3>Inventario</h3><p>Stock al día, alertas de quiebre y productos que no rotan, para comprar mejor.</p><span class="vid-btn off"><span class="pl" aria-hidden="true"></span>Video próximamente</span></article>
-      <article class="card sm"><h3>SUNAT y contabilidad</h3><p>Facturas electrónicas cruzadas con tus registros, todo ordenado para tu contador y menos errores en el IGV.</p><button class="vid-btn" type="button" data-video="v05-cierre-sunat" data-title="Cierre de mes y SUNAT"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
-    </div>
-  </div>
-</section>
-<section class="b-paper" id="servicios">
-  <div class="wrap">
-    <p class="label">Servicios</p>
-    <h2>Soluciones para Pymes</h2>
-    <div class="cards">
-      <article class="card terra"><span class="num">01</span><h3>Diagnóstico Express</h3><p class="sub">Por dónde empezar</p><p>Una revisión enfocada de tus procesos y tus datos: dónde se pierden tiempo y dinero, tres oportunidades priorizadas y qué automatizar primero.</p></article>
-      <article class="card terra"><span class="num">02</span><h3>METRIQ Consulting</h3><p class="sub">Transformación de procesos</p><p>Mapeo de procesos de ventas, compras, facturación, caja, cobranzas, inventario y SUNAT, definición de indicadores y hoja de ruta de datos e IA priorizada por impacto y esfuerzo.</p></article>
-      <article class="card terra"><span class="num">03</span><h3>METRIQ Automation</h3><p class="sub">Procesos que se hacen solos</p><p>Cotizaciones, recordatorios de cobranza, registro de compras y gastos, cruce de facturas con SUNAT y reportes que se generan sin trabajo manual, conectando Excel, tu sistema, correo y WhatsApp.</p></article>
-      <article class="card terra"><span class="num">04</span><h3>METRIQ Development</h3><p class="sub">BI, apps y sistemas</p><p>Tableros de ventas, margen, caja y cobranza en <svg class="ti" aria-hidden="true"><use href="#lg-pbi"/></svg>Power BI, apps y sistemas a medida para pedidos o inventario, y asistentes de IA para tu equipo.</p></article>
-    </div>
-  </div>
-</section>
-<section class="t-dark">
-  <div class="wrap">
-    <p class="label">Proceso</p>
-    <h2>Cómo trabajo contigo</h2>
-    <div class="steps">
-      <div class="step"><span class="n">01</span><span class="bar"></span><h3>Diagnóstico</h3><p>Entiendo tu contexto, tus números y dónde la automatización o la IA generan más impacto.</p></div>
-      <div class="step"><span class="n">02</span><span class="bar"></span><h3>Propuesta</h3><p>Defino alcance, entregables, plazos e indicadores de éxito antes de construir.</p></div>
-      <div class="step"><span class="n">03</span><span class="bar"></span><h3>Implementación</h3><p>Construyo en ciclos cortos, con avances visibles y la línea base siempre a la vista.</p></div>
-      <div class="step"><span class="n">04</span><span class="bar"></span><h3>Escala</h3><p>Medimos, mejoramos lo que funciona y tu equipo queda listo para operarlo.</p></div>
-    </div>
-  </div>
-</section>
-<section class="b-cream">
-  <div class="wrap">
-    <p class="label">Resultados</p>
-    <h2>Casos de clientes</h2>
-    <div class="empty">
-      <p class="status soon">Próximamente</p>
-      <p>Aquí se publicarán los primeros casos con resultados medidos y la autorización de cada cliente. Mientras tanto, puedes ver las demos en el laboratorio.</p>
-      <div><a class="btn btn-out" href="#laboratorio">Ir al laboratorio</a></div>
-    </div>
-  </div>
-</section>
-<section class="cta b-terra">
-  <div class="wrap">
-    <h2>Conversemos sobre tu caso</h2>
-    <p class="sub-cta">Cuéntame tu contexto y te propongo un primer paso concreto. También puedes escribirme directamente.</p>
-    <div class="btns"><a class="btn btn-terra" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar llamada</a><a class="btn btn-out" href="https://wa.me/51989472169" target="_blank" rel="noopener">Escríbeme</a></div>
-  </div>
-</section>
-</div>
-
-<!-- ================= ACADEMY ================= -->
-<div class="page" data-page="academy" hidden>
-<section class="p-hero b-sand">
-  <div class="wrap">
-    <p class="label" style="color:var(--sand)">/ Academy</p>
-    <h1>Aprender, aplicar y <em>sostener la mejora</em></h1>
-    <p class="intro">Formación práctica en Business Intelligence, automatización, IA y mejora de procesos para equipos de Pymes, pensada para usarse el lunes.</p>
-    <div class="btns stack"><a class="btn btn-sand" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Solicitar programa</a><a class="btn btn-out" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar llamada</a></div>
-  </div>
-</section>
-<section class="b-cream">
-  <div class="wrap">
-    <p class="label" style="color:var(--sand)">La formación</p>
-    <h2>Qué encontrarás en Academy</h2>
-    <div class="cards acad-grid">
-      <article class="card sand"><span class="num">01</span><h3>In-company</h3><p class="sub">Programas a medida</p><p>Programas diseñados para los procesos y el nivel de tu equipo, en tu empresa o en remoto.</p><div class="pic"><img src="img/ac-incompany.jpg" alt="Sala de reuniones de oficina" loading="lazy"></div></article>
-      <article class="card sand"><span class="num">02</span><h3>BI &amp; Analytics</h3><p class="sub"><svg class="ti" aria-hidden="true"><use href="#lg-pbi"/></svg>Power BI y <svg class="ti" aria-hidden="true"><use href="#lg-xl"/></svg>Excel para el negocio</p><p>Tableros de ventas, compras y cobranza que tu equipo construye y actualiza por su cuenta.</p><div class="pic"><img src="img/ac-bi.jpg" alt="Participantes tomando notas en una capacitación" loading="lazy"></div></article>
-      <article class="card sand"><span class="num">03</span><h3>IA y automatización</h3><p class="sub">Herramientas para el día a día</p><p>Cómo usar IA generativa y automatizaciones para cotizar, responder y reportar en menos tiempo.</p><div class="pic"><img src="img/ac-auto.jpg" alt="Presentación frente a un equipo de trabajo" loading="lazy"></div></article>
-      <article class="card sand"><span class="num">04</span><h3>Mejora de procesos</h3><p class="sub">Lean Six Sigma aplicado</p><p>Métodos para ordenar procesos antes de automatizarlos, con ejercicios sobre los procesos de tu propio negocio.</p><div class="pic"><img src="img/ac-taller.jpg" alt="Personas trabajando con laptops en un espacio de trabajo" loading="lazy"></div></article>
-    </div>
-  </div>
-</section>
-<section class="t-dark">
-  <div class="wrap">
-    <p class="label" style="color:var(--sand)">/ Academy</p>
-    <h2>Por qué formarte con METRIQ</h2>
-    <div class="cards three">
-      <article class="card sm"><h3>Casos de negocio</h3><p>Ejemplos de ventas, compras y facturación de Pymes, no teoría de manual.</p></article>
-      <article class="card sm"><h3>Aplicas en tu proceso</h3><p>Cada módulo termina con algo que se usa en tu área esa misma semana.</p></article>
-      <article class="card sm"><h3>Capacidad instalada</h3><p>Tu equipo aprende a sostener la mejora sin depender de un consultor.</p></article>
-    </div>
-  </div>
-</section>
-<section class="b-paper">
-  <div class="wrap split">
-    <div>
-      <p class="label" style="color:var(--sand)">/ Academy</p>
-      <h2 style="margin-top:18px">Recibe recursos gratuitos</h2>
-      <p class="intro">Sígueme en LinkedIn para recibir plantillas, checklists y demos sobre datos, automatización e IA para Pymes.</p>
-      <div class="btns"><a class="btn btn-sand" href="https://www.linkedin.com/in/cristopher-ram%C3%ADrez/" target="_blank" rel="noopener">Seguir en LinkedIn</a></div>
-    </div>
-    <div class="cards" style="grid-template-columns:1fr;margin-top:0">
-      <article class="card sm"><h3>Plantillas</h3><p>Formatos de <svg class="ti" aria-hidden="true"><use href="#lg-xl"/></svg>Excel y <svg class="ti" aria-hidden="true"><use href="#lg-pbi"/></svg>Power BI para ventas, compras y cobranza.</p></article>
-      <article class="card sm"><h3>Checklists</h3><p>Guías rápidas, como las señales de que tu Pyme debe automatizar sus reportes.</p></article>
-      <article class="card sm"><h3>Demos</h3><p>Recorridos cortos por las soluciones del laboratorio.</p></article>
-    </div>
-  </div>
-</section>
-<section class="cta t-dark">
-  <div class="wrap">
-    <h2>Un equipo formado sostiene la mejora</h2>
-    <p class="sub-cta">Cuéntame qué necesita aprender tu equipo y armamos un programa a su medida.</p>
-    <div class="btns"><a class="btn btn-sand" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Solicitar programa</a></div>
-  </div>
-</section>
-</div>
-
-<!-- ================= LABORATORIO ================= -->
-<div class="page" data-page="laboratorio" hidden>
-<section class="p-hero t-dark">
-  <div class="wrap">
-    <p class="label" style="color:var(--stone)">/ Laboratorio</p>
-    <h1>Demos que muestran cómo se <em>construye</em></h1>
-    <p class="intro">Prototipos que muestran cómo se resuelven problemas reales de una Pyme, con su caso de negocio y sus herramientas.</p>
-  </div>
-</section>
-<section class="b-cream">
-  <div class="wrap">
-    <p class="label">Demos</p>
-    <h2>En el laboratorio</h2>
-    <div class="cards three">
-      <article class="card lab-card" id="demo-01"><div class="card-top"><span class="num" style="color:var(--terra)">01</span><span class="status">Prototipo</span></div><h3>Reporte comercial automático</h3><p>Ventas, margen, clientes y productos en un tablero que se actualiza solo y llega cada lunes por correo y WhatsApp.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pbi"/></svg>Power BI</span><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span></div><button class="vid-btn" type="button" data-video="v01-reporte-automatico" data-title="Reporte que se arma solo"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
-      <article class="card lab-card" id="demo-02"><div class="card-top"><span class="num" style="color:var(--terra)">02</span><span class="status">Prototipo</span></div><h3>Cobranza por WhatsApp</h3><p>Detecta facturas por vencer, envía recordatorios y clasifica las respuestas de tus clientes para que sepas a quién llamar.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-wa"/></svg>WhatsApp</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span></span></div><span class="vid-btn off"><span class="pl" aria-hidden="true"></span>Video próximamente</span></article>
-      <article class="card lab-card" id="demo-03"><div class="card-top"><span class="num" style="color:var(--terra)">03</span><span class="status">Prototipo</span></div><h3>Gastos y caja chica con IA</h3><p>Tomas foto al comprobante, la IA lo lee, se valida con SUNAT y la rendición de caja se arma sola.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span><span class="tool"><svg aria-hidden="true"><use href="#lg-wa"/></svg>WhatsApp</span><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span></span></div><button class="vid-btn" type="button" data-video="v03-control-gastos" data-title="Gastos y comprobantes con IA"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
-      <article class="card lab-card" id="demo-04"><div class="card-top"><span class="num" style="color:var(--terra)">04</span><span class="status">Prototipo</span></div><h3>Cierre de mes y conciliación SUNAT</h3><p>Cruza tus compras con el SIRE y el banco con tu libro, y te muestra solo las diferencias que debes revisar.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span></div><button class="vid-btn" type="button" data-video="v05-cierre-sunat" data-title="Cierre de mes y SUNAT"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
-      <article class="card lab-card" id="demo-05"><div class="card-top"><span class="num" style="color:var(--terra)">05</span><span class="status">Prototipo</span></div><h3>Flujo de caja a 13 semanas</h3><p>Proyecta cobros y pagos semana a semana en tres escenarios para anticipar meses ajustados.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span></div><span class="vid-btn off"><span class="pl" aria-hidden="true"></span>Video próximamente</span></article>
-      <article class="card lab-card" id="demo-06"><div class="card-top"><span class="num" style="color:var(--terra)">06</span><span class="status soon">Próximamente</span></div><h3>Compras con aprobaciones</h3><p>Pedidos de compra que se aprueban desde el celular, con trazabilidad y sin correos perdidos.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pa"/></svg>Power Apps</span><span class="tool"><svg aria-hidden="true"><use href="#lg-pau"/></svg>Power Automate</span></span></div><button class="vid-btn" type="button" data-video="v02-compras-aprobaciones" data-title="Compras con aprobaciones"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
-      <article class="card lab-card" id="demo-07"><div class="card-top"><span class="num" style="color:var(--terra)">07</span><span class="status soon">Próximamente</span></div><h3>Mantenimiento de equipos</h3><p>Registro por QR, alertas antes de que algo falle y el historial de cada equipo a la mano.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pa"/></svg>Power Apps</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span></div><button class="vid-btn" type="button" data-video="v04-mantenimiento" data-title="Mantenimiento de equipos"><span class="pl" aria-hidden="true"></span>Ver video · 40 s</button></article>
-      <article class="card lab-card" id="demo-08"><div class="card-top"><span class="num" style="color:var(--terra)">08</span><span class="status soon">Próximamente</span></div><h3>App de pedidos e inventario</h3><p>Registra pedidos, descuenta stock y avisa cuando hay que reponer, desde el celular.</p><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pa"/></svg>Power Apps</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span></div><span class="vid-btn off"><span class="pl" aria-hidden="true"></span>Video próximamente</span></article>
-    </div>
-  </div>
-</section>
-<section class="t-dark">
-  <div class="wrap">
-    <p class="label">Videos</p>
-    <h2>Mira cómo funciona en 40 segundos</h2>
-    <p class="intro">Cada video muestra un problema común de una Pyme y cómo se resuelve. Toca "Ver demo" para ir a la solución.</p>
-    <div class="reels">
-      <article class="reel-card"><button type="button" data-video="v01-reporte-automatico" data-title="Reporte que se arma solo" aria-label="Reproducir video: Reporte que se arma solo"><img src="video/v01-reporte-automatico.jpg" alt="" width="540" height="675" loading="lazy"><span class="play" aria-hidden="true"></span></button><h3>Reporte que se arma solo</h3><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pbi"/></svg>Power BI</span><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span><a class="go" href="#laboratorio" data-goto="demo-01">Ver demo →</a></div></article>
-      <article class="reel-card"><button type="button" data-video="v02-compras-aprobaciones" data-title="Compras con aprobaciones" aria-label="Reproducir video: Compras con aprobaciones"><img src="video/v02-compras-aprobaciones.jpg" alt="" width="540" height="675" loading="lazy"><span class="play" aria-hidden="true"></span></button><h3>Compras con aprobaciones</h3><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pa"/></svg>Power Apps</span><span class="tool"><svg aria-hidden="true"><use href="#lg-pau"/></svg>Power Automate</span></span><a class="go" href="#laboratorio" data-goto="demo-06">Ver demo →</a></div></article>
-      <article class="reel-card"><button type="button" data-video="v03-control-gastos" data-title="Gastos y comprobantes con IA" aria-label="Reproducir video: Gastos y comprobantes con IA"><img src="video/v03-control-gastos.jpg" alt="" width="540" height="675" loading="lazy"><span class="play" aria-hidden="true"></span></button><h3>Gastos y comprobantes con IA</h3><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span><span class="tool"><svg aria-hidden="true"><use href="#lg-wa"/></svg>WhatsApp</span><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Excel</span></span><a class="go" href="#laboratorio" data-goto="demo-03">Ver demo →</a></div></article>
-      <article class="reel-card"><button type="button" data-video="v04-mantenimiento" data-title="Mantenimiento de equipos" aria-label="Reproducir video: Mantenimiento de equipos"><img src="video/v04-mantenimiento.jpg" alt="" width="540" height="675" loading="lazy"><span class="play" aria-hidden="true"></span></button><h3>Mantenimiento de equipos</h3><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-pa"/></svg>Power Apps</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span><a class="go" href="#laboratorio" data-goto="demo-07">Ver demo →</a></div></article>
-      <article class="reel-card"><button type="button" data-video="v05-cierre-sunat" data-title="Cierre de mes y SUNAT" aria-label="Reproducir video: Cierre de mes y SUNAT"><img src="video/v05-cierre-sunat.jpg" alt="" width="540" height="675" loading="lazy"><span class="play" aria-hidden="true"></span></button><h3>Cierre de mes y SUNAT</h3><div class="meta"><span class="tools"><span class="tool"><svg aria-hidden="true"><use href="#lg-xl"/></svg>Power Query</span><span class="tool"><svg aria-hidden="true"><use href="#lg-n8n"/></svg>n8n</span><span class="tool"><svg aria-hidden="true"><use href="#lg-cl"/></svg>Claude</span></span><a class="go" href="#laboratorio" data-goto="demo-04">Ver demo →</a></div></article>
-    </div>
-  </div>
-</section>
-<section class="b-paper">
-  <div class="wrap">
-    <p class="label">Herramientas</p>
-    <h2>Con qué construyo</h2>
-    <p class="intro">Elijo la herramienta según tu proceso y lo que ya tienes licenciado.</p>
-    <div class="cards three">
-      <article class="card sm"><div class="tlogos" aria-hidden="true"><svg><use href="#lg-pbi"/></svg></div><h3>Power BI</h3><p>Tableros de ventas, compras y cobranza.</p></article>
-      <article class="card sm"><div class="tlogos" aria-hidden="true"><svg><use href="#lg-pau"/></svg><svg><use href="#lg-n8n"/></svg></div><h3>Power Automate y n8n</h3><p>Flujos y reportes automáticos.</p></article>
-      <article class="card sm"><div class="tlogos" aria-hidden="true"><svg><use href="#lg-pa"/></svg><svg><use href="#lg-cl"/></svg></div><h3>Power Apps y apps web</h3><p>Apps y sistemas a medida, construidos con Power Apps y con Claude.</p></article>
-      <article class="card sm"><div class="tlogos" aria-hidden="true"><svg><use href="#lg-cl"/></svg></div><h3>IA con Claude</h3><p>Lectura de comprobantes, resúmenes, respuestas y asistentes.</p></article>
-      <article class="card sm"><div class="tlogos" aria-hidden="true"><svg><use href="#lg-xl"/></svg></div><h3>Excel</h3><p>Punto de partida y respaldo de casi todo.</p></article>
-      <article class="card sm"><div class="tlogos" aria-hidden="true"><svg class="mark" style="--mk-h:var(--terra)"><use href="#mk"/></svg></div><h3>Mejora de procesos</h3><p>El método que ordena el proceso antes de la herramienta.</p></article>
-    </div>
-  </div>
-</section>
-<section class="cta t-dark">
-  <div class="wrap">
-    <h2>¿Quieres ver una demo con tu caso?</h2>
-    <p class="sub-cta">Cuéntame tu proceso y te muestro cómo se vería con tus números.</p>
-    <div class="btns"><a class="btn btn-terra" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar llamada</a></div>
-  </div>
-</section>
-</div>
 <div class="page" data-page="privacidad" hidden>
 <section class="p-hero t-dark">
   <div class="wrap">
@@ -1076,8 +923,8 @@ section{padding-block:clamp(44px,5.5vw,76px)}
         </div>
         <a class="foot-cta" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar diagnóstico →</a>
       </div>
-      <div class="foot-col"><h4>El lab</h4><ul><li><a href="#nosotros">/ Nosotros</a></li><li><a href="#soluciones">/ Soluciones</a></li><li><a href="#academy">/ Academy</a></li><li><a href="#laboratorio">/ Laboratorio</a></li></ul></div>
-      <div class="foot-col"><h4>Recursos</h4><ul><li><a href="#proceso">Proceso</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div class="foot-col"><h4>Navegar</h4><ul><li><a href="#recursos">/ Recursos</a></li><li><a href="#servicios-inicio">/ Servicios</a></li><li><a href="#trabajo">/ En acción</a></li><li><a href="#equipo">/ Sobre mí</a></li></ul></div>
+      <div class="foot-col"><h4>Más</h4><ul><li><a href="#momento">¿En qué momento estás?</a></li><li><a href="#proceso">Proceso</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
       <div class="foot-col"><h4>Legal</h4><ul><li><a href="#privacidad">Política de privacidad</a></li><li><a href="#terminos">Términos y condiciones</a></li></ul></div>
     </div>
     <div class="legal"><span>© <span id="yr">2026</span> METRIQ. Todos los derechos reservados.</span><span>Lima, Perú</span></div>
@@ -1105,8 +952,17 @@ section{padding-block:clamp(44px,5.5vw,76px)}
   // Paneles del hero
   var reel=document.querySelectorAll('#reel button');
   reel.forEach(function(btn){function act(){reel.forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false')})}btn.addEventListener('click',act);btn.addEventListener('mouseenter',act)});
+  // Recursos gratuitos: datos antes de enviar
+  (function(){var D=document.getElementById('leadDlg');if(!D)return;var F=document.getElementById('leadForm'),R=document.getElementById('leadRes'),E=document.getElementById('leadErr'),cur='';
+  document.querySelectorAll('[data-res]').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-res');R.textContent=cur;E.hidden=true;if(D.showModal)D.showModal();else D.setAttribute('open','')})});
+  D.querySelectorAll('button[value=cancel]').forEach(function(b){b.addEventListener('click',function(){D.close()})});
+  D.addEventListener('click',function(e){if(e.target===D)D.close()});
+  F.addEventListener('submit',function(e){e.preventDefault();var n=F.n.value.trim(),m=F.e.value.trim(),c=F.c.value.trim();
+    if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||!F.ok.checked){E.hidden=false;return}
+    var t='Hola Cristopher, soy '+n+(c?' de '+c:'')+'. Quiero la plantilla gratuita: '+cur+'. Mi correo es '+m+'.';
+    window.open('https://wa.me/51989472169?text='+encodeURIComponent(t),'_blank','noopener');D.close();F.reset()});})();
   // Páginas por hash
-  var pages=document.querySelectorAll('.page'),names=['nosotros','soluciones','academy','laboratorio','privacidad','terminos'];
+  var pages=document.querySelectorAll('.page'),names=['privacidad','terminos'];
   function route(){
     var h=(location.hash||'').slice(1),isPage=names.indexOf(h)>-1;
     var show=isPage?h:null,target=null;
