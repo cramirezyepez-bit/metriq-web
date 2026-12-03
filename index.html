@@ -474,6 +474,11 @@ section{padding-block:clamp(44px,5.5vw,76px)}
 .svc-price+.btn{margin-top:4px}
 @media (max-width:1100px){.svc-grid.t4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:680px){.svc-grid.t4{grid-template-columns:1fr}}
+/* v29 */
+.h24 .eyebrow .label{font-size:.9rem;letter-spacing:.24em}
+.h24-who{margin-top:14px;font:600 .8rem var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.h24 h1{margin-top:18px}
+.miw{display:inline-flex;align-items:center;gap:12px;font:600 .85rem var(--f-mono);letter-spacing:.26em;text-transform:uppercase;color:var(--terra);margin-bottom:22px}
 /* v18 */
 .member{max-width:1040px;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:center;padding:clamp(16px,2vw,24px)}
 .member .photo{width:100%}
@@ -566,7 +571,8 @@ section{padding-block:clamp(44px,5.5vw,76px)}
 <section class="hero t-dark h24" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <p class="label">Cristopher Ramírez · Fundador de METRIQ</p>
+      <div class="eyebrow"><svg class="mark all" width="34" height="34" aria-hidden="true"><use href="#mk"/></svg><span class="label">Make Intelligence Work</span></div>
+      <p class="h24-who">Cristopher Ramírez · Fundador de METRIQ</p>
       <h1>Tu Pyme ya tiene los datos. <em>Hagámoslos trabajar.</em></h1>
       <p class="intro">Ordeno tus números y automatizo lo repetitivo: ventas, compras, facturación, caja, cobranzas, inventario y SUNAT, para que tu negocio decida mejor y trabaje menos a mano.</p>
       <div class="btns">
@@ -675,6 +681,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
 
 <section class="cta t-dark" id="contacto">
   <div class="wrap">
+    <p class="miw"><svg class="mark all" width="28" height="28" aria-hidden="true"><use href="#mk"/></svg><span>Make Intelligence Work</span></p>
     <h2>Tus datos ya tienen las respuestas. Hagámoslas trabajar.</h2>
     <p class="sub-cta">Cuéntame cómo funciona tu negocio hoy y veamos juntos cuál es el primer paso.</p>
     <div class="btns">
