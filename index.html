@@ -458,6 +458,22 @@ section{padding-block:clamp(44px,5.5vw,76px)}
 .lead-x{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--soft);font-size:1.6rem;cursor:pointer}
 @media (max-width:980px){.h24 .hero-grid{grid-template-columns:1fr}.h24-photo{justify-self:center;max-width:420px}.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.res-grid-list{grid-template-columns:repeat(2,minmax(0,1fr))}.res-grid-list>.res,.res-grid-list>.res:nth-child(-n+2){grid-column:auto}.res-grid-list>.res:last-child{grid-column:1/-1}.h24-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:680px){.res-grid-list,.svc-grid,.mom-grid{grid-template-columns:1fr}.res-cover,.res-grid-list>.res:nth-child(-n+2) .res-cover{aspect-ratio:16/6}.h24-photo{max-width:340px}.h24-line{display:none}.h24-callout{flex-direction:column;align-items:flex-start}.h24-callout .btn{width:100%}.h24-stats-grid{gap:22px 18px}}
+/* v27 */
+.nav-links,.burger,.menu-panel,.menu-panel.open{display:none!important}
+.nav-cta{display:inline-flex!important}
+@media (max-width:560px){.nav-cta{padding:10px 16px!important;font-size:.85rem!important}.nav .logo svg{width:118px}}
+.h24-cred{padding-block:clamp(56px,8vw,96px)}
+.h24-cred h2{font-size:clamp(2rem,4.6vw,3.2rem);margin-top:14px}
+.h24-cred h2 em{font-style:normal;color:var(--terra)}
+.h24-cred .intro{max-width:64ch}
+.h24-cred .more{color:var(--terra);font-weight:700;text-decoration:none;white-space:nowrap}
+.cred-box{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px) clamp(16px,3vw,36px)}
+.cred-box .edu+.edu{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
+.svc-grid.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.svc-price{font-weight:800;font-size:1.15rem;color:var(--terra)!important;margin-top:auto}
+.svc-price+.btn{margin-top:4px}
+@media (max-width:1100px){.svc-grid.t4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.svc-grid.t4{grid-template-columns:1fr}}
 /* v18 */
 .member{max-width:1040px;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:center;padding:clamp(16px,2vw,24px)}
 .member .photo{width:100%}
@@ -524,14 +540,8 @@ section{padding-block:clamp(44px,5.5vw,76px)}
 <header>
   <div class="wrap nav">
     <a class="logo" href="#inicio" aria-label="METRIQ, inicio"><svg class="mark wm" width="145" height="36" role="img" aria-label="METRIQ"><use href="#mq"/></svg></a>
-    <ul class="nav-links">
-      <li><a href="#recursos"><span class="s1">/</span>Recursos</a></li>
-      <li><a href="#servicios-inicio"><span class="s2">/</span>Servicios</a></li>
-      <li><a href="#trabajo"><span class="s3">/</span>En acción</a></li>
-      <li><a href="#equipo"><span class="s4">/</span>Sobre mí</a></li>
-    </ul>
     <div class="nav-right">
-      <a class="btn btn-terra nav-cta" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar diagnóstico</a>
+      <a class="btn btn-terra nav-cta" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar 1:1</a>
       <button class="circle" id="themeBtn" type="button" aria-label="Cambiar entre modo día y noche">
         <svg class="ico-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <svg class="ico-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -544,7 +554,7 @@ section{padding-block:clamp(44px,5.5vw,76px)}
       <a class="m" href="#recursos"><span class="s1">/</span>Recursos</a>
       <a class="m" href="#servicios-inicio"><span class="s2">/</span>Servicios</a>
       <a class="m" href="#trabajo"><span class="s3">/</span>En acción</a>
-      <a class="m" href="#equipo"><span class="s4">/</span>Sobre mí</a>
+      <a class="m" href="#formacion"><span class="s4">/</span>Sobre mí</a>
       <a class="btn btn-terra" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar diagnóstico</a>
     </nav>
   </div>
@@ -577,6 +587,15 @@ section{padding-block:clamp(44px,5.5vw,76px)}
   </div>
 </section>
 
+<section class="t-dark h24-cred" id="formacion">
+  <div class="wrap">
+    <p class="label">Formación y experiencia</p>
+    <h2>Lo que respalda <em>cada recomendación.</em></h2>
+    <p class="intro">MBA, Lean Six Sigma Black Belt y Digital Transformation (MIT). Docente de posgrado en USIL, donde enseña Business Analytics, Lean Six Sigma e IA aplicada. <a class="more" href="https://www.linkedin.com/in/cristopher-ram%C3%ADrez/" target="_blank" rel="noopener">Ver LinkedIn →</a></p>
+    <div class="cred-box"><div class="edu"><p class="label">Formación</p><ul class="edu-logos"><li><img src="img/edu/up.png" alt="Universidad del Pacífico" title="Universidad del Pacífico" loading="lazy"></li><li><img src="img/edu/esan.png" alt="ESAN Graduate School of Business" title="ESAN Graduate School of Business" loading="lazy"></li><li><img src="img/edu/mit.png" alt="Massachusetts Institute of Technology (MIT)" title="Massachusetts Institute of Technology (MIT)" loading="lazy"></li><li><img src="img/edu/lssi.png" alt="Lean Six Sigma Institute (LSSI)" title="Lean Six Sigma Institute (LSSI)" loading="lazy"></li><li><img src="img/edu/georgetown.png" alt="Georgetown University" title="Georgetown University" loading="lazy"></li><li><img src="img/edu/usil.png" alt="Escuela de Posgrado USIL" title="Escuela de Posgrado USIL" loading="lazy"></li></ul></div><div class="edu exp"><p class="label">Experiencia</p><ul class="edu-logos"><li><img src="img/exp/sigma.png" alt="Sigma" title="Sigma" loading="lazy"></li><li><img src="img/exp/laive.png" alt="LAIVE" title="LAIVE" loading="lazy"></li><li><img src="img/exp/yanbal.png" alt="Yanbal" title="Yanbal" class="w" loading="lazy"></li><li><img src="img/edu/usil.png" alt="Escuela de Posgrado USIL" title="Escuela de Posgrado USIL" loading="lazy"></li><li><img src="img/exp/netcram.png" alt="Netcram Consultores" title="Netcram Consultores" class="w" loading="lazy"></li><li><img src="img/exp/elevate.png" alt="Elévate Perú" title="Elévate Perú" class="w" loading="lazy"></li><li><img src="img/exp/doceum.png" alt="Doceum Academy" title="Doceum Academy" class="w" loading="lazy"></li></ul></div></div>
+  </div>
+</section>
+
 <section class="t-dark h24-sec" id="recursos">
   <div class="wrap">
     <p class="label">01 · Recursos gratuitos</p>
@@ -603,15 +622,13 @@ section{padding-block:clamp(44px,5.5vw,76px)}
 <section class="t-dark h24-sec" id="servicios-inicio">
   <div class="wrap">
     <p class="label">03 · Servicios</p>
-    <h2>Formas de trabajar <em>conmigo.</em></h2>
+    <h2>Cuatro formas de trabajar <em>conmigo.</em></h2>
     <p class="intro">Desde una revisión puntual hasta un proyecto completo. Cada servicio está pensado para un momento distinto de tu negocio.</p>
-    <div class="svc-grid">
-      <article class="svc hl"><p class="label">One-on-One · Empieza aquí</p><h3>Diagnóstico Express 1:1</h3><p>Una llamada privada tú y yo: reviso tus procesos y tus datos, dónde se pierden tiempo y dinero, tres oportunidades priorizadas y qué automatizar primero.</p><a class="btn btn-terra" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar reunión 1:1 →</a></article>
-      <article class="svc"><p class="label">Consulting</p><h3>Transformación de procesos</h3><p>Mapeo de ventas, compras, facturación, caja, cobranzas, inventario y SUNAT, indicadores y hoja de ruta de datos e IA.</p><a class="btn btn-terra" href="https://wa.me/51989472169?text=Hola%20Cristopher%2C%20quiero%20saber%20m%C3%A1s%20de%20Consulting%3A%20transformaci%C3%B3n%20de%20procesos." target="_blank" rel="noopener">Consultar →</a></article>
-      <article class="svc"><p class="label">Automation</p><h3>Procesos que se hacen solos</h3><p>Cotizaciones, recordatorios de cobranza, registro de gastos, cruce con SUNAT y reportes automáticos con Excel, correo y WhatsApp.</p><a class="btn btn-terra" href="https://wa.me/51989472169?text=Hola%20Cristopher%2C%20quiero%20automatizar%20un%20proceso%20de%20mi%20negocio." target="_blank" rel="noopener">Consultar →</a></article>
-      <article class="svc"><p class="label">Development</p><h3>BI, apps y sistemas</h3><p>Tableros de ventas, margen, caja y cobranza en Power BI, apps a medida para pedidos o inventario y asistentes de IA.</p><a class="btn btn-terra" href="https://wa.me/51989472169?text=Hola%20Cristopher%2C%20quiero%20un%20tablero%2C%20app%20o%20sistema%20a%20medida." target="_blank" rel="noopener">Consultar →</a></article>
-      <article class="svc"><p class="label">Academy</p><h3>Capacitación para equipos</h3><p>Formación práctica in-company en Business Intelligence, automatización, IA y mejora de procesos, presencial o remota.</p><a class="btn btn-terra" href="https://wa.me/51989472169?text=Hola%20Cristopher%2C%20quiero%20cotizar%20una%20capacitaci%C3%B3n%20para%20mi%20equipo." target="_blank" rel="noopener">Cotizar capacitación →</a></article>
-      <article class="svc"><p class="label">Laboratorio</p><h3>Demos que puedes ver funcionando</h3><p>Prototipos con datos de ejemplo para que veas la solución antes de invertir en ella.</p><a class="btn btn-terra" href="#trabajo">Ver demos →</a></article>
+    <div class="svc-grid t4">
+      <article class="svc"><p class="label">Tier 1 · Aprende</p><h3>Guías y plantillas</h3><p>Recursos prácticos para empezar solo: IA, datos, automatización, cobranza, caja e inventario.</p><p class="svc-price">Gratis</p><a class="btn btn-terra" href="#recursos">Ver recursos →</a></article>
+      <article class="svc hl"><p class="label">Tier 2 · 1:1</p><h3>Diagnóstico Express 1:1</h3><p>Una llamada privada tú y yo: dónde se pierden tiempo y dinero, tres oportunidades priorizadas y qué automatizar primero.</p><p class="svc-price">30 minutos · sin costo</p><a class="btn btn-terra" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar reunión 1:1 →</a></article>
+      <article class="svc"><p class="label">Tier 3 · Equipos</p><h3>Capacitación para equipos</h3><p>Formación práctica in-company en Business Intelligence, automatización, IA y mejora de procesos, presencial o remota.</p><p class="svc-price">Precio a medida</p><a class="btn btn-terra" href="https://wa.me/51989472169?text=Hola%20Cristopher%2C%20quiero%20cotizar%20una%20capacitaci%C3%B3n%20para%20mi%20equipo." target="_blank" rel="noopener">Cotizar capacitación →</a></article>
+      <article class="svc"><p class="label">Tier 4 · Empresas</p><h3>Proyectos a medida</h3><p>Transformación de procesos, automatización de ventas, cobranza, caja y SUNAT, tableros Power BI, apps y sistemas.</p><p class="svc-price">Precio a medida</p><a class="btn btn-terra" href="https://wa.me/51989472169?text=Hola%20Cristopher%2C%20quiero%20conversar%20sobre%20un%20proyecto%20para%20mi%20empresa." target="_blank" rel="noopener">Iniciar conversación →</a></article>
     </div>
   </div>
 </section>
@@ -640,37 +657,6 @@ section{padding-block:clamp(44px,5.5vw,76px)}
       <li><button role="tab" aria-selected="false" data-v="v05-cierre-sunat" data-t="Cierre de mes y SUNAT"><span class="n">05</span><span class="q">¿Tu cierre de mes depende de que nadie se enferme?</span><span class="t">Cierre de mes y SUNAT</span><span class="bar"><i></i></span></button></li>
     </ol>
     <div class="sc-cta btns"><a class="btn btn-terra" href="#recursos">Recibir las plantillas gratis</a></div>
-  </div>
-</section>
-
-<section id="proceso">
-  <div class="wrap">
-    <p class="label">Proceso</p>
-    <p class="intro">Un método claro para que sepas qué esperar en cada etapa: primero el proceso, después la herramienta.</p>
-    <div class="steps">
-      <div class="step"><span class="n">01</span><span class="bar"></span><h3>Diagnóstico</h3><p>Entiendo cómo vendes, compras, facturas, cobras y controlas tu caja, y dónde se pierden tiempo y dinero.</p></div>
-      <div class="step"><span class="n">02</span><span class="bar"></span><h3>Solución mínima</h3><p>Construyo la versión más simple que resuelve el problema y acordamos cómo medirla.</p></div>
-      <div class="step"><span class="n">03</span><span class="bar"></span><h3>Implementación</h3><p>Avanzamos en ciclos cortos, con resultados visibles y la línea base siempre a la vista.</p></div>
-      <div class="step"><span class="n">04</span><span class="bar"></span><h3>Escala</h3><p>Ampliamos lo que funciona y tu equipo queda capacitado para usarlo sin depender de mí.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="team t-dark" id="equipo">
-  <div class="wrap">
-    <p class="label">05 · Quién soy</p>
-    <h2>Quién construye contigo</h2>
-    <p class="intro">Estrategia, tecnología y formación para transformar cómo trabaja tu negocio.</p>
-    <article class="member">
-      <div class="photo has-img"><img src="img/fundador.jpg" alt="Cristopher Ramírez, fundador de METRIQ" width="480" height="600"></div>
-      <div class="body">
-        <h3>Cristopher Ramírez</h3>
-        <p class="role">Fundador · METRIQ</p>
-        <p>Especialista en transformación empresarial, mejora de procesos y Business Intelligence. Diseña soluciones de automatización, IA, apps y sistemas para Pymes. MBA (Universidad del Pacífico), Lean Six Sigma Black Belt y Digital Transformation (MIT). Docente de posgrado en USIL, donde enseña Business Analytics, Lean Six Sigma e IA aplicada.</p>
-        <a class="more" href="https://www.linkedin.com/in/cristopher-ram%C3%ADrez/" target="_blank" rel="noopener">LinkedIn →</a>
-      </div>
-      <div class="edu"><p class="label">Formación</p><ul class="edu-logos"><li><img src="img/edu/up.png" alt="Universidad del Pacífico" title="Universidad del Pacífico" loading="lazy"></li><li><img src="img/edu/esan.png" alt="ESAN Graduate School of Business" title="ESAN Graduate School of Business" loading="lazy"></li><li><img src="img/edu/mit.png" alt="Massachusetts Institute of Technology (MIT)" title="Massachusetts Institute of Technology (MIT)" loading="lazy"></li><li><img src="img/edu/lssi.png" alt="Lean Six Sigma Institute (LSSI)" title="Lean Six Sigma Institute (LSSI)" loading="lazy"></li><li><img src="img/edu/georgetown.png" alt="Georgetown University" title="Georgetown University" loading="lazy"></li><li><img src="img/edu/usil.png" alt="Escuela de Posgrado USIL" title="Escuela de Posgrado USIL" loading="lazy"></li></ul></div><div class="edu exp"><p class="label">Experiencia</p><ul class="edu-logos"><li><img src="img/exp/sigma.png" alt="Sigma" title="Sigma" loading="lazy"></li><li><img src="img/exp/laive.png" alt="LAIVE" title="LAIVE" loading="lazy"></li><li><img src="img/exp/yanbal.png" alt="Yanbal" title="Yanbal" class="w" loading="lazy"></li><li><img src="img/edu/usil.png" alt="Escuela de Posgrado USIL" title="Escuela de Posgrado USIL" loading="lazy"></li><li><img src="img/exp/netcram.png" alt="Netcram Consultores" title="Netcram Consultores" class="w" loading="lazy"></li><li><img src="img/exp/elevate.png" alt="Elévate Perú" title="Elévate Perú" class="w" loading="lazy"></li><li><img src="img/exp/doceum.png" alt="Doceum Academy" title="Doceum Academy" class="w" loading="lazy"></li></ul></div>
-    </article>
   </div>
 </section>
 
@@ -923,8 +909,8 @@ section{padding-block:clamp(44px,5.5vw,76px)}
         </div>
         <a class="foot-cta" href="https://wa.me/51989472169" data-book target="_blank" rel="noopener">Agendar diagnóstico →</a>
       </div>
-      <div class="foot-col"><h4>Navegar</h4><ul><li><a href="#recursos">/ Recursos</a></li><li><a href="#servicios-inicio">/ Servicios</a></li><li><a href="#trabajo">/ En acción</a></li><li><a href="#equipo">/ Sobre mí</a></li></ul></div>
-      <div class="foot-col"><h4>Más</h4><ul><li><a href="#momento">¿En qué momento estás?</a></li><li><a href="#proceso">Proceso</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div class="foot-col"><h4>Navegar</h4><ul><li><a href="#recursos">/ Recursos</a></li><li><a href="#servicios-inicio">/ Servicios</a></li><li><a href="#trabajo">/ En acción</a></li><li><a href="#formacion">/ Formación</a></li></ul></div>
+      <div class="foot-col"><h4>Más</h4><ul><li><a href="#momento">¿En qué momento estás?</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
       <div class="foot-col"><h4>Legal</h4><ul><li><a href="#privacidad">Política de privacidad</a></li><li><a href="#terminos">Términos y condiciones</a></li></ul></div>
     </div>
     <div class="legal"><span>© <span id="yr">2026</span> METRIQ. Todos los derechos reservados.</span><span>Lima, Perú</span></div>
