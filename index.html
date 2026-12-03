@@ -1022,6 +1022,8 @@ section{padding-block:clamp(44px,5.5vw,76px)}
     document.querySelectorAll('.nav-links a').forEach(function(a){a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+show);if(a.getAttribute('href')==='#'+show)a.setAttribute('aria-current','page')});
     if(target)target.scrollIntoView();else window.scrollTo(0,0);
   }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  var h0=(location.hash||'').slice(1);if(h0&&names.indexOf(h0)<0){history.replaceState(null,'',location.pathname+location.search);window.addEventListener('load',function(){if(!location.hash)setTimeout(function(){window.scrollTo(0,0)},0)})}
   window.addEventListener('hashchange',route);route();
   document.getElementById('yr').textContent=new Date().getFullYear();
 })();
